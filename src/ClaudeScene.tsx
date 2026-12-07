@@ -35,6 +35,9 @@ export const ClaudeScene: React.FC = () => {
   const handY = Math.cos(frame / 5) * (isWriting ? 6 : 2);
   const breathe = Math.sin(frame / 20) * 3;
   const orbitDeg = interpolate(frame, [0, durationInFrames], [0, 220]);
+  const einsteinY = interpolate(einsteinIn, [0, 1], [160, 0]) + breathe;
+  const titleY = interpolate(titleIn, [0, 1], [-30, 0]);
+  const cardY = interpolate(cardIn, [0, 1], [30, 0]);
 
   return (
     <AbsoluteFill
@@ -112,7 +115,7 @@ export const ClaudeScene: React.FC = () => {
         {/* Ilustrasi Kapur di Papan Tulis */}
         <g opacity={intro} filter="url(#chalkStroke)">
           {/* Orbit Atom */}
-          <g transform={`translate(275, 580) rotate(${orbitDeg})`}>
+          <g transform={'translate(275, 580) rotate(' + orbitDeg + ')'}>
             <circle cx="0" cy="0" r="13" fill="#FACC15" />
             <ellipse cx="0" cy="0" rx="125" ry="44" fill="none" stroke="#38BDF8" strokeWidth="4.5" strokeDasharray="10 6" transform="rotate(30)" />
             <ellipse cx="0" cy="0" rx="125" ry="44" fill="none" stroke="#38BDF8" strokeWidth="4.5" strokeDasharray="10 6" transform="rotate(-30)" />
@@ -151,10 +154,7 @@ export const ClaudeScene: React.FC = () => {
         </g>
 
         {/* Karakter Albert Einstein Detail (Proporsi 3/4 Portrait di Kanan) */}
-        <g
-          transform={`translate(0, ${interpolate(einsteinIn, [0, 1], [160, 0]) + breathe})`}
-          opacity={einsteinIn}
-        >
+        <g transform={'translate(0, ' + einsteinY + ')'} opacity={einsteinIn}>
           {/* Rambut Belakang Mengembang */}
           <path
             d="M 675 885 Q 605 845 628 775 Q 595 705 660 660 Q 655 585 738 585 Q 785 525 865 555 Q 945 545 975 615 Q 1035 655 1015 735 Q 1055 805 1000 865 Q 965 920 905 900 Z"
@@ -256,7 +256,7 @@ export const ClaudeScene: React.FC = () => {
           <path d="M 564 1032 L 638 1005" stroke="#475569" strokeWidth="18" strokeLinecap="round" />
 
           {/* Tangan & Kapur Bergerak */}
-          <g transform={`translate(${handX}, ${handY})`}>
+          <g transform={'translate(' + handX + ', ' + handY + ')'}>
             <ellipse cx="585" cy="995" rx="28" ry="22" fill="url(#skinGrad)" transform="rotate(-25 585 995)" />
             {/* Kapur Putih */}
             <rect x="515" y="968" width="66" height="15" rx="5" fill="#FFFFFF" transform="rotate(-22 548 975)" />
@@ -275,7 +275,7 @@ export const ClaudeScene: React.FC = () => {
           left: 64,
           right: 64,
           opacity: titleIn,
-          transform: `translateY(${interpolate(titleIn, [0, 1], [-30, 0])}px)`,
+          transform: 'translateY(' + titleY + 'px)',
         }}
       >
         <div
@@ -308,7 +308,7 @@ export const ClaudeScene: React.FC = () => {
           left: 64,
           width: 490,
           opacity: cardIn,
-          transform: `translateY(${interpolate(cardIn, [0, 1], [30, 0])}px)`,
+          transform: 'translateY(' + cardY + 'px)',
           fontSize: 32,
           lineHeight: 1.45,
           color: '#CBD5E1',
