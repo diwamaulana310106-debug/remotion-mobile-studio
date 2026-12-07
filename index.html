@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remotion Mobile Renderer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; padding: 16px; max-width: 600px; margin: auto; }
+    h2 { font-size: 1.3rem; margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-top: 12px; }
+    input, textarea, button { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.95rem; }
+    textarea { height: 220px; font-family: monospace; font-size: 0.85rem; }
+    button { background: #3b82f6; border: none; font-weight: bold; margin-top: 16px; cursor: pointer; }
+    button:disabled { background: #475569; }
+    .status { margin-top: 16px; padding: 12px; border-radius: 8px; background: #1e293b; font-size: 0.9rem; line-height: 1.5; }
+    a { color: #38bdf8; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>🎬 Remotion Mobile Studio</h2>
+
+  <label>GitHub Username</label>
+  <input id="owner" placeholder="Masukkan username GitHub kamu" />
+
+  <label>Nama Repository</label>
+  <input id="repo" value="remotion-mobile-studio" />
+
+  <label>GitHub Personal Access Token</label>
+  <input id="token" type="password" placeholder="Tempel token di sini..." />
+
+  <label>Durasi Video (Detik)</label>
+  <input id="seconds" type="number" value="6" min="1" max="120" />
+
+  <label>Paste Kode TSX dari Claude</label>
+  <textarea id="code" placeholder="Paste kode Remotion dari Claude di sini..."></textarea>
+
+  <button id="renderBtn" onclick="startRender()">🚀 Upload Kode & Render MP4</button>
+
+  <div class="status" id="status">Status: Menunggu kode...</div>
+
+  <script>
+    ['owner', 'repo', 'token'].forEach(id => {
+      const el = document.getElementById(id);
+      if (localStorage.getItem(id)) el.value = localStorage.getItem(id);
+      el.addEventListener('input', () => localStorage.setItem(id, el.value.trim()));
+    });
+
+    const toBase64 = (str) => btoa(unescape(encodeURIComponent(str)));
+
+    async function startRender() {
+      const owner = document.getElementById('owner').value.trim();
+      const repo = document.getElementById('repo').value.trim();
+      const token = document.getElementById('token').value.trim();
+      const seconds = Number(document.getElementById('seconds').value) || 6;
+      const code = document.getElementById('code').value.trim();
+      const status = document.getElementById('status');
+      const btn = document.getElementById('renderBtn');
+
+      if (!owner || !repo || !token || !code) {
+        status.innerText = '⚠️ Lengkapi Username, Repo, Token, dan Kode TSX terlebih dahulu.';
+        return;
+      }
+
+      btn.disabled = true;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        status.innerText = '1/3 Mengambil info file...';
+        const fileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/src/ClaudeScene.tsx`;
+        const getRes = await fetch(fileUrl, { headers });
+        const fileData = getRes.ok ? await getRes.json() : {};
+
+        status.innerText = '2/3 Mengirim kode baru dari Claude...';
+        const putRes = await fetch(fileUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'Update ClaudeScene via Mobile Web App',
+            content: toBase64(code),
+            sha: fileData.sha
+          })
+        });
+        if (!putRes.ok) throw new Error('Gagal update kode. Periksa kembali Username & Token.');
+
+        status.innerText = '3/3 Menyalakan mesin render video...';
+        const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/render.yml/dispatches`;
+        const runRes = await fetch(dispatchUrl, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            ref: 'main',
+            inputs: { duration_frames: String(seconds * 30) }
+          })
+        });
+        if (!runRes.ok) throw new Error('Gagal menjalankan mesin render.');
+
+        status.innerHTML = `✅ <b>Render sedang berjalan!</b> (Tunggu sekitar 1–2 menit).<br><br>
+        Buka halaman <a href="https://github.com/${owner}/${repo}/actions" target="_blank">GitHub Actions</a>, ketuk proses paling atas, lalu unduh file <b>hasil-render-mp4</b> di bagian bawah (Artifacts).`;
+      } catch (err) {
+        status.innerText = `❌ Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
