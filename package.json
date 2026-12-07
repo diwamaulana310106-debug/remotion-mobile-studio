@@ -5,10 +5,12 @@
     "build": "remotion render src/index.ts MyVideo out/video.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.530",
+    "@remotion/bundler": "4.0.242",
+    "@remotion/cli": "4.0.242",
+    "@remotion/renderer": "4.0.242",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "remotion": "4.0.530"
+    "remotion": "4.0.242"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",
