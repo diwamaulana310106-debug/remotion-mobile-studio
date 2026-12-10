@@ -10,7 +10,7 @@
     :root {
       --bg: #080a0f;
       --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(15, 19, 28, 0.92);
+      --glass-strong: rgba(15, 19, 28, 0.94);
       --border: rgba(255, 255, 255, 0.11);
       --border-glow: rgba(224, 242, 254, 0.34);
       --text: #f8fafc;
@@ -43,8 +43,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      background: rgba(10, 13, 20, 0.8);
+      padding: 12px 16px;
+      background: rgba(10, 13, 20, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -56,7 +56,7 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       letter-spacing: 0.4px;
     }
 
@@ -71,7 +71,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .btn {
@@ -79,7 +79,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -117,21 +117,14 @@
     }
 
     .workspace {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
       padding: 12px;
-      max-width: 960px;
+      max-width: 520px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
-    }
-
-    @media (min-width: 768px) {
-      .workspace {
-        grid-template-columns: 340px 1fr;
-        align-items: start;
-      }
     }
 
     .glass-card {
@@ -142,19 +135,29 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      width: 100%;
     }
 
     .stage-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .canvas-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
     }
 
     .canvas-shell {
       position: relative;
-      width: 236px;
-      height: 420px;
+      width: 100%;
+      max-width: min(256px, 65vw);
+      aspect-ratio: 9 / 16;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border-glow);
@@ -176,11 +179,29 @@
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       color: var(--accent);
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       pointer-events: none;
+    }
+
+    .render-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: -6px;
+      display: none;
+    }
+
+    .render-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      transition: width 0.1s linear;
     }
 
     .transport {
@@ -218,7 +239,7 @@
     .add-btn {
       flex-direction: column;
       padding: 11px 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
     }
@@ -227,6 +248,7 @@
       width: 18px;
       height: 18px;
       color: var(--accent);
+      margin-bottom: 4px;
     }
 
     .section-title {
@@ -244,7 +266,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 210px;
+      max-height: 180px;
       overflow-y: auto;
       margin-bottom: 12px;
     }
@@ -381,16 +403,24 @@
     </button>
     <button class="btn btn-accent" id="renderBtn" onclick="startRender()">
       <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-      <span>Render</span>
+      <span id="renderBtnText">Render</span>
     </button>
   </div>
 </header>
 
 <div class="workspace">
+  <!-- Section 1: Preview Canvas & Transport -->
   <div class="glass-card stage-wrap">
-    <div class="canvas-shell">
-      <canvas id="stage" width="1080" height="1920"></canvas>
-      <div class="mode-badge" id="modeBadge">MODE: CLEOPATRA 46S</div>
+    <div class="canvas-container">
+      <div class="canvas-shell">
+        <canvas id="stage" width="1080" height="1920"></canvas>
+        <div class="mode-badge" id="modeBadge">MODE: CLEOPATRA 46S</div>
+      </div>
+    </div>
+
+    <!-- Render Progress Bar -->
+    <div class="render-progress-bar" id="renderProgressBar">
+      <div class="render-progress-fill" id="renderProgressFill"></div>
     </div>
 
     <div class="transport">
@@ -427,6 +457,7 @@
     </div>
   </div>
 
+  <!-- Section 2: Media, Layer & Inspector -->
   <div class="glass-card">
     <p class="section-title">Tambah Media & Layer</p>
     <div class="add-grid">
@@ -495,6 +526,7 @@
   let lastTick = 0;
   let engineMode = 'ai-code';
   let customRenderFn = null;
+  let sharedAudioCtx = null;
 
   let layers = [
     {
@@ -737,6 +769,14 @@
         drawFrame();
       };
     } else if (uploadTargetType === 'audio') {
+      layers.forEach(l => {
+        if (l.type === 'audio' && l.el) {
+          l.el.pause();
+          l.el.src = '';
+        }
+      });
+      layers = layers.filter(l => l.type !== 'audio');
+
       const aud = document.createElement('audio');
       aud.src = url;
       aud.preload = 'auto';
@@ -776,7 +816,10 @@
   function deleteLayer(id, ev) {
     ev.stopPropagation();
     const l = layers.find(x => x.id === id);
-    if (l && l.el && (l.type === 'video' || l.type === 'audio')) l.el.pause();
+    if (l && l.el && (l.type === 'video' || l.type === 'audio')) {
+      l.el.pause();
+      l.el.src = '';
+    }
     layers = layers.filter(x => x.id !== id);
     if (selectedId === id) selectedId = layers[0]?.id || null;
     renderLayerList();
@@ -896,7 +939,7 @@
     drawFrame();
   }
 
-  function syncMediaElements(playing) {
+  function syncMediaElements(playing, forceSeek = false) {
     layers.forEach(l => {
       if (l.type === 'audio' || l.type === 'video') {
         const el = l.el;
@@ -907,7 +950,7 @@
           return;
         }
         const targetSec = (currentFrame - l.startFrame) / FPS;
-        if (Math.abs(el.currentTime - targetSec) > 0.15) {
+        if (forceSeek || !playing || Math.abs(el.currentTime - targetSec) > 0.5) {
           el.currentTime = Math.min(targetSec, el.duration || targetSec);
         }
         if (playing && el.paused) el.play().catch(() => {});
@@ -987,17 +1030,17 @@
     if (isPlaying) {
       if (currentFrame >= totalFrames) currentFrame = 0;
       lastTick = performance.now();
-      syncMediaElements(true);
+      syncMediaElements(true, true);
       loop();
     } else {
       cancelAnimationFrame(rafId);
-      syncMediaElements(false);
+      syncMediaElements(false, false);
     }
   }
 
   function seekFrame(val) {
     currentFrame = Number(val);
-    syncMediaElements(isPlaying);
+    syncMediaElements(isPlaying, true);
     drawFrame();
   }
 
@@ -1006,8 +1049,12 @@
     if (now - lastTick >= 1000 / FPS) {
       lastTick = now;
       currentFrame++;
-      if (currentFrame > totalFrames) currentFrame = 0;
-      syncMediaElements(true);
+      if (currentFrame > totalFrames) {
+        currentFrame = 0;
+        syncMediaElements(true, true);
+      } else {
+        syncMediaElements(true, false);
+      }
       drawFrame();
     }
     rafId = requestAnimationFrame(loop);
@@ -1190,21 +1237,35 @@
 
   async function startRender() {
     const btn = document.getElementById('renderBtn');
+    const btnTxt = document.getElementById('renderBtnText');
+    const pBar = document.getElementById('renderProgressBar');
+    const pFill = document.getElementById('renderProgressFill');
+
     if (isPlaying) togglePlay();
     btn.disabled = true;
-    btn.textContent = 'Merender...';
+    pBar.style.display = 'block';
+    pFill.style.width = '0%';
+    btnTxt.textContent = '⏳ Merender (0%)';
 
     const stream = canvas.captureStream(FPS);
     try {
       const mediaLayers = layers.filter(l => (l.type === 'audio' || l.type === 'video') && l.el);
       if (mediaLayers.length > 0) {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const dest = audioCtx.createMediaStreamDestination();
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (sharedAudioCtx.state === 'suspended') {
+          await sharedAudioCtx.resume();
+        }
+        const dest = sharedAudioCtx.createMediaStreamDestination();
         mediaLayers.forEach(l => {
           try {
-            const srcNode = audioCtx.createMediaElementSource(l.el);
-            srcNode.connect(dest);
-            srcNode.connect(audioCtx.destination);
+            if (!l._srcNode) {
+              l._srcNode = sharedAudioCtx.createMediaElementSource(l.el);
+            }
+            l._srcNode.disconnect();
+            l._srcNode.connect(dest);
+            l._srcNode.connect(sharedAudioCtx.destination);
           } catch (_) {}
         });
         dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
@@ -1227,23 +1288,28 @@
       resCard.style.display = 'flex';
       dlLink.click();
       btn.disabled = false;
-      btn.textContent = 'Render';
-      syncMediaElements(false);
+      btnTxt.textContent = 'Render';
+      pBar.style.display = 'none';
+      syncMediaElements(false, false);
     };
 
     currentFrame = 0;
-    syncMediaElements(true);
+    syncMediaElements(true, true);
     drawFrame();
     recorder.start();
 
     const interval = setInterval(() => {
       currentFrame++;
+      const pct = Math.min(100, Math.round((currentFrame / totalFrames) * 100));
+      pFill.style.width = pct + '%';
+      btnTxt.textContent = `⏳ Merender (${pct}%)`;
+
       if (currentFrame > totalFrames) {
         clearInterval(interval);
         recorder.stop();
         return;
       }
-      syncMediaElements(true);
+      syncMediaElements(true, false);
       drawFrame();
     }, 1000 / FPS);
   }
