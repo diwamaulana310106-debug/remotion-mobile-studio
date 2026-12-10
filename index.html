@@ -10,7 +10,7 @@
     :root {
       --bg: #080a0f;
       --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(15, 19, 28, 0.94);
+      --glass-strong: rgba(15, 19, 28, 0.95);
       --border: rgba(255, 255, 255, 0.11);
       --border-glow: rgba(224, 242, 254, 0.34);
       --text: #f8fafc;
@@ -26,14 +26,17 @@
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       background: radial-gradient(circle at 20% 0%, #131a29 0%, #080a0f 55%, #050609 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
     header {
@@ -43,12 +46,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(10, 13, 20, 0.82);
+      padding: 12px 14px;
+      background: rgba(10, 13, 20, 0.85);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       gap: 8px;
+      width: 100%;
     }
 
     .brand {
@@ -58,6 +62,7 @@
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 0.4px;
+      white-space: nowrap;
     }
 
     .brand-dot {
@@ -66,12 +71,13 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn {
@@ -79,7 +85,7 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 8px 11px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -136,6 +142,7 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       width: 100%;
+      overflow: hidden;
     }
 
     .stage-wrap {
@@ -156,7 +163,7 @@
     .canvas-shell {
       position: relative;
       width: 100%;
-      max-width: min(256px, 65vw);
+      max-width: min(250px, 64vw);
       aspect-ratio: 9 / 16;
       border-radius: 22px;
       overflow: hidden;
@@ -192,7 +199,6 @@
       background: rgba(255, 255, 255, 0.08);
       border-radius: 3px;
       overflow: hidden;
-      margin-top: -6px;
       display: none;
     }
 
@@ -217,6 +223,7 @@
 
     .transport input[type="range"] {
       flex: 1;
+      min-width: 0;
       accent-color: var(--accent);
       height: 4px;
     }
@@ -225,30 +232,33 @@
       font-size: 11px;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
-      min-width: 74px;
+      min-width: 72px;
       text-align: right;
+      flex-shrink: 0;
     }
 
     .add-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       margin-bottom: 12px;
+      width: 100%;
     }
 
     .add-btn {
       flex-direction: column;
-      padding: 11px 4px;
+      padding: 10px 4px;
       font-size: 10.5px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.04);
+      min-width: 0;
     }
 
     .add-btn svg.icon {
       width: 18px;
       height: 18px;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .section-title {
@@ -260,6 +270,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .layer-list {
@@ -268,19 +279,30 @@
       gap: 6px;
       max-height: 180px;
       overflow-y: auto;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      width: 100%;
     }
 
     .layer-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 9px 11px;
       border-radius: 13px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       cursor: pointer;
       font-size: 12px;
+      width: 100%;
+    }
+
+    .layer-item-info {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .layer-item.active {
@@ -296,35 +318,68 @@
 
     .inspector-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 400px) {
+      .inspector-grid.mobile-stack {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      min-width: 0;
+      width: 100%;
     }
 
     .field.full { grid-column: 1 / -1; }
 
     .field label {
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .field input, .field select {
-      background: rgba(0, 0, 0, 0.38);
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select {
+      width: 100%;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.42);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 9px;
+      padding: 8px 10px;
       color: var(--text);
       font-size: 12px;
       outline: none;
     }
 
+    .field input[type="color"] {
+      width: 100%;
+      min-width: 0;
+      height: 35px;
+      padding: 2px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      min-width: 0;
+      margin: 4px 0;
+      accent-color: #38bdf8;
+    }
+
     .result-card {
-      margin-top: 10px;
+      margin-top: 6px;
       padding: 12px;
       border-radius: 16px;
       background: rgba(224, 242, 254, 0.08);
@@ -346,7 +401,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 6, 10, 0.82);
+      background: rgba(4, 6, 10, 0.85);
       backdrop-filter: blur(14px);
       display: none;
       align-items: center;
@@ -358,7 +413,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 600px;
+      max-width: 540px;
       background: var(--glass-strong);
       border: 1px solid var(--border-glow);
       border-radius: 22px;
@@ -371,7 +426,7 @@
     .code-area {
       width: 100%;
       height: 230px;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
@@ -386,6 +441,7 @@
       font-size: 11.5px;
       color: var(--accent);
       min-height: 16px;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -409,36 +465,36 @@
 </header>
 
 <div class="workspace">
-  <!-- Section 1: Preview Canvas & Transport -->
+  <!-- Bagian 1: Kanvas Preview & Timeline -->
   <div class="glass-card stage-wrap">
     <div class="canvas-container">
       <div class="canvas-shell">
         <canvas id="stage" width="1080" height="1920"></canvas>
-        <div class="mode-badge" id="modeBadge">MODE: CLEOPATRA 46S</div>
+        <div class="mode-badge" id="modeBadge">MODE: LAYER STUDIO</div>
       </div>
     </div>
 
-    <!-- Render Progress Bar -->
+    <!-- Bar Persentase Render -->
     <div class="render-progress-bar" id="renderProgressBar">
       <div class="render-progress-fill" id="renderProgressFill"></div>
     </div>
 
     <div class="transport">
-      <button class="btn" id="playBtn" onclick="togglePlay()" style="padding:7px 10px;">
+      <button class="btn" id="playBtn" onclick="togglePlay()" style="padding:7px 10px;flex-shrink:0;">
         <svg class="icon" id="playIcon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
       </button>
-      <input type="range" id="scrubber" min="0" max="1380" value="0" oninput="seekFrame(this.value)" />
-      <span class="time-label" id="timeLabel">0.0s / 46.0s</span>
+      <input type="range" id="scrubber" min="0" max="900" value="0" oninput="seekFrame(this.value)" />
+      <span class="time-label" id="timeLabel">0.0s / 30.0s</span>
     </div>
 
     <div class="inspector-grid" style="width:100%;">
       <div class="field">
         <label>Durasi Total (Detik)</label>
-        <input type="number" id="totalSeconds" value="46" min="1" max="300" onchange="updateDuration(this.value)" />
+        <input type="number" id="totalSeconds" value="30" min="1" max="300" step="0.1" onchange="updateDuration(this.value)" />
       </div>
       <div class="field">
         <label>Warna Latar</label>
-        <input type="color" id="bgColor" value="#090d16" style="height:33px;padding:2px;" oninput="drawFrame()" />
+        <input type="color" id="bgColor" value="#090d16" oninput="drawFrame()" />
       </div>
     </div>
 
@@ -457,7 +513,7 @@
     </div>
   </div>
 
-  <!-- Section 2: Media, Layer & Inspector -->
+  <!-- Bagian 2: Media, Layer & Inspector -->
   <div class="glass-card">
     <p class="section-title">Tambah Media & Layer</p>
     <div class="add-grid">
@@ -483,14 +539,14 @@
 
     <div class="section-title">
       <span>Daftar Aset & Layer</span>
-      <button class="btn" id="switchModeBtn" style="padding:4px 8px;font-size:10px;" onclick="toggleEngineMode()">Mode Layer</button>
+      <button class="btn" id="switchModeBtn" style="padding:4px 8px;font-size:10px;display:none;" onclick="toggleEngineMode()">Mode Layer</button>
     </div>
     <div class="layer-list" id="layerList"></div>
 
     <div id="inspectorBox">
       <p class="section-title">Pengaturan Layer Terpilih</p>
       <div id="inspectorContent" style="font-size:12px;color:var(--muted);">
-        Unggah Audio Voice Over atau pilih layer untuk diedit.
+        Tambahkan Foto, Video, Audio, Teks, atau tempel Kode AI.
       </div>
     </div>
   </div>
@@ -506,12 +562,12 @@
       </button>
     </div>
     <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.4;">
-      Mendukung penuh kode TSX/JSX multi-baris dari Claude, OpenAI, maupun Gemini secara offline di HP.
+      Tempel kode TSX/JSX Remotion dari Claude, OpenAI, maupun Gemini di bawah ini.
     </p>
     <textarea class="code-area" id="aiCodeInput" spellcheck="false" placeholder="Tempel kode Composition.tsx di sini..."></textarea>
     <div class="status-msg" id="codeStatus"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-      <button class="btn" onclick="loadCleopatraPreset()">Isi Kode Cleopatra (46s)</button>
+      <button class="btn" onclick="clearAICode()">Reset Kanvas</button>
       <button class="btn btn-accent" onclick="compileAndRunAICode()">Jalankan Kode di Kanvas</button>
     </div>
   </div>
@@ -519,35 +575,17 @@
 
 <script>
   const FPS = 30;
-  let totalFrames = 1380;
+  let totalFrames = 900;
   let currentFrame = 0;
   let isPlaying = false;
   let rafId = null;
   let lastTick = 0;
-  let engineMode = 'ai-code';
+  let engineMode = 'layers';
   let customRenderFn = null;
   let sharedAudioCtx = null;
 
-  let layers = [
-    {
-      id: 'txt-1',
-      type: 'text',
-      name: 'Watermark Channel',
-      text: '@BEDAH.DUNIA',
-      x: 540,
-      y: 1740,
-      scale: 0.7,
-      rotation: 0,
-      opacity: 0.65,
-      startFrame: 0,
-      duration: 1380,
-      color: '#e0f2fe',
-      bgPill: false,
-      fontSize: 36,
-      anim: 'none'
-    }
-  ];
-  let selectedId = 'txt-1';
+  let layers = [];
+  let selectedId = null;
   let uploadTargetType = 'audio';
 
   const canvas = document.getElementById('stage');
@@ -582,129 +620,6 @@
     return 1 - Math.exp(-omega * t) * (1 + omega * t);
   }
 
-  function renderCleopatraDefault(c2d, frame, dur, fps) {
-    const bgShift = interpolate(frame, [0, 1380], [0, -180]);
-    c2d.fillStyle = 'rgba(56, 189, 248, 0.08)';
-    c2d.beginPath();
-    c2d.arc(540, 620 + bgShift, 400, 0, Math.PI * 2);
-    c2d.fill();
-
-    drawRoundBox(c2d, 340, 90, 400, 54, 27, 'rgba(224,242,254,0.1)', null);
-    drawCenteredText(c2d, 'BEDAH SEJARAH', 540, 117, 24, '#e0f2fe', 'bold');
-
-    if (frame < 210) {
-      const pop = spring({ frame, fps, config: { damping: 12, stiffness: 120 } });
-      const subFade = interpolate(frame, [30, 55], [0, 1], { extrapolateRight: 'clamp' });
-      const badgePop = spring({ frame: Math.max(0, frame - 95), fps, config: { damping: 10 } });
-
-      c2d.save();
-      c2d.translate(540, 600);
-      c2d.scale(pop, pop);
-      drawRoundBox(c2d, -450, -180, 900, 360, 36, 'rgba(255,255,255,0.06)', 'rgba(224,242,254,0.25)');
-      drawCenteredText(c2d, 'CLEOPATRA LEBIH DEKAT', 0, -40, 54, '#ffffff', '800');
-      drawCenteredText(c2d, 'KE ZAMAN iPHONE', 0, 45, 54, '#38bdf8', '800');
-      c2d.restore();
-
-      c2d.save();
-      c2d.globalAlpha = subFade;
-      drawCenteredText(c2d, 'Daripada ke Piramida Giza?', 540, 880, 38, '#94a3b8', '600');
-      c2d.restore();
-
-      c2d.save();
-      c2d.translate(540, 1095);
-      c2d.scale(badgePop, badgePop);
-      drawRoundBox(c2d, -280, -55, 560, 110, 28, '#38bdf8', null);
-      drawCenteredText(c2d, 'KOK BISA? MARI HITUNG', 0, 0, 40, '#090d16', '800');
-      c2d.restore();
-    } else if (frame < 480) {
-      const f = frame - 210;
-      const cardScale = spring({ frame: f, fps, config: { damping: 13 } });
-      const textFade = interpolate(f, [20, 45], [0, 1], { extrapolateRight: 'clamp' });
-
-      c2d.save();
-      c2d.globalAlpha = textFade;
-      drawCenteredText(c2d, 'MESIR KUNO • MASA CLEOPATRA', 540, 410, 40, '#e0f2fe', 'bold');
-      c2d.restore();
-
-      c2d.save();
-      c2d.translate(540, 740);
-      c2d.scale(cardScale, cardScale);
-      drawRoundBox(c2d, -400, -220, 800, 440, 40, 'rgba(251, 191, 36, 0.14)', 'rgba(251, 191, 36, 0.4)');
-      drawCenteredText(c2d, '30 SM', 0, 0, 124, '#fbbf24', '800');
-      c2d.restore();
-
-      c2d.save();
-      c2d.globalAlpha = textFade;
-      drawCenteredText(c2d, '30 Tahun Sebelum Masehi', 540, 1080, 36, '#cbd5e1', '500');
-      c2d.restore();
-    } else if (frame < 720) {
-      const f = frame - 480;
-      const slideY = interpolate(f, [0, 25], [80, 0], { extrapolateRight: 'clamp' });
-      const alpha = interpolate(f, [0, 20], [0, 1], { extrapolateRight: 'clamp' });
-      const barGrow = interpolate(f, [30, 95], [0, 760], { extrapolateRight: 'clamp' });
-
-      c2d.save();
-      c2d.globalAlpha = alpha;
-      drawCenteredText(c2d, 'PIRAMIDA AGUNG GIZA', 540, 390 + slideY, 44, '#e0f2fe', 'bold');
-      drawRoundBox(c2d, 140, 490 + slideY, 800, 340, 36, 'rgba(245, 158, 11, 0.16)', 'rgba(245, 158, 11, 0.45)');
-      drawCenteredText(c2d, '2.560 SM', 540, 660 + slideY, 104, '#f59e0b', '800');
-
-      drawRoundBox(c2d, 160, 900, 760, 36, 18, 'rgba(255,255,255,0.1)', null);
-      if (barGrow > 0) drawRoundBox(c2d, 160, 900, barGrow, 36, 18, '#f59e0b', null);
-      drawCenteredText(c2d, 'Jarak: ± 2.500 Tahun', 540, 1040, 48, '#ffffff', 'bold');
-      c2d.restore();
-    } else if (frame < 1080) {
-      const f = frame - 720;
-      const iphonePop = spring({ frame: f, fps, config: { damping: 12 } });
-      const bar1 = interpolate(f, [40, 110], [0, 780], { extrapolateRight: 'clamp' });
-      const bar2 = interpolate(f, [70, 140], [0, 620], { extrapolateRight: 'clamp' });
-      const verdictPop = spring({ frame: Math.max(0, f - 160), fps, config: { damping: 11 } });
-
-      c2d.save();
-      c2d.translate(540, 410);
-      c2d.scale(iphonePop, iphonePop);
-      drawRoundBox(c2d, -400, -130, 800, 260, 34, 'rgba(56, 189, 248, 0.16)', 'rgba(56, 189, 248, 0.45)');
-      drawCenteredText(c2d, 'iPHONE PERTAMA • 2007', 0, 0, 56, '#38bdf8', '800');
-      c2d.restore();
-
-      drawCenteredText(c2d, 'Piramida → Cleopatra: 2.500 Tahun', 540, 650, 32, '#f59e0b', 'bold');
-      if (bar1 > 0) drawRoundBox(c2d, 150, 690, bar1, 34, 17, '#f59e0b', null);
-
-      drawCenteredText(c2d, 'Cleopatra → iPhone: 2.000 Tahun', 540, 810, 32, '#38bdf8', 'bold');
-      if (bar2 > 0) drawRoundBox(c2d, 150, 850, bar2, 34, 17, '#38bdf8', null);
-
-      c2d.save();
-      c2d.translate(540, 1080);
-      c2d.scale(verdictPop, verdictPop);
-      drawRoundBox(c2d, -420, -100, 840, 200, 34, '#e0f2fe', null);
-      drawCenteredText(c2d, 'SELISIH 500 TAHUN', 0, -24, 48, '#090d16', '800');
-      drawCenteredText(c2d, 'LEBIH DEKAT KE iPHONE', 0, 36, 40, '#090d16', '700');
-      c2d.restore();
-    } else {
-      const f = frame - 1080;
-      const fade = interpolate(f, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
-      const ctaPop = spring({ frame: Math.max(0, f - 90), fps, config: { damping: 12 } });
-
-      c2d.save();
-      c2d.globalAlpha = fade;
-      drawRoundBox(c2d, 110, 460, 860, 320, 36, 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.18)');
-      drawCenteredText(c2d, 'SEJARAH MANUSIA', 540, 585, 52, '#ffffff', '800');
-      drawCenteredText(c2d, 'JAUH LEBIH PANJANG', 540, 655, 48, '#38bdf8', '800');
-      c2d.restore();
-
-      c2d.save();
-      c2d.translate(540, 955);
-      c2d.scale(ctaPop, ctaPop);
-      drawRoundBox(c2d, -370, -75, 740, 150, 32, '#38bdf8', null);
-      drawCenteredText(c2d, 'SIMPAN & BAGIKAN', 0, 0, 42, '#090d16', '800');
-      c2d.restore();
-    }
-
-    drawRoundBox(c2d, 90, 1840, 900, 10, 5, 'rgba(255,255,255,0.12)', null);
-    const progW = interpolate(frame, [0, 1380], [0, 900], { extrapolateRight: 'clamp' });
-    if (progW > 0) drawRoundBox(c2d, 90, 1840, progW, 10, 5, '#38bdf8', null);
-  }
-
   function drawRoundBox(c2d, x, y, w, h, r, fill, stroke) {
     c2d.beginPath();
     c2d.roundRect(x, y, w, h, r);
@@ -719,8 +634,6 @@
     c2d.textBaseline = 'middle';
     c2d.fillText(text, x, y);
   }
-
-  customRenderFn = renderCleopatraDefault;
 
   function triggerUpload(type) {
     uploadTargetType = type;
@@ -785,7 +698,7 @@
         if (durFrames > totalFrames) {
           totalFrames = durFrames;
           document.getElementById('scrubber').max = totalFrames;
-          document.getElementById('totalSeconds').value = Math.ceil(durFrames / FPS);
+          document.getElementById('totalSeconds').value = (durFrames / FPS).toFixed(1);
         }
         layers.push({
           id, type: 'audio', name: file.name, url, el: aud,
@@ -835,11 +748,11 @@
     }
     box.innerHTML = layers.map(l => `
       <div class="layer-item ${l.id === selectedId ? 'active' : ''}" onclick="selectLayer('${l.id}')">
-        <div>
+        <div class="layer-item-info">
           <div><strong>${l.name}</strong> <span style="font-size:10px;color:var(--accent);">(${l.type})</span></div>
           <div class="layer-meta">Frame ${l.startFrame} – ${l.startFrame + l.duration}</div>
         </div>
-        <button class="btn" style="padding:5px 8px;color:var(--danger);" onclick="deleteLayer('${l.id}', event)">Hapus</button>
+        <button class="btn" style="padding:5px 8px;color:var(--danger);flex-shrink:0;" onclick="deleteLayer('${l.id}', event)">Hapus</button>
       </div>
     `).join('');
   }
@@ -857,7 +770,7 @@
       box.innerHTML = 'Pilih aset atau layer di atas untuk mengatur.';
       return;
     }
-    let html = `<div class="inspector-grid">
+    let html = `<div class="inspector-grid mobile-stack">
       <div class="field full">
         <label>Nama Aset</label>
         <input type="text" value="${l.name}" oninput="updateProp('name', this.value)" />
@@ -896,19 +809,19 @@
       html += `
         <div class="field">
           <label>Posisi X (${l.x})</label>
-          <input type="range" min="0" max="1080" value="${l.x}" oninput="updateProp('x', Number(this.value))" />
+          <input type="range" min="0" max="1080" value="${l.x}" oninput="updateProp('x', Number(this.value)); this.previousElementSibling.textContent='Posisi X ('+this.value+')'" />
         </div>
         <div class="field">
           <label>Posisi Y (${l.y})</label>
-          <input type="range" min="0" max="1920" value="${l.y}" oninput="updateProp('y', Number(this.value))" />
+          <input type="range" min="0" max="1920" value="${l.y}" oninput="updateProp('y', Number(this.value)); this.previousElementSibling.textContent='Posisi Y ('+this.value+')'" />
         </div>
         <div class="field">
           <label>Skala (${l.scale}x)</label>
-          <input type="range" min="0.1" max="3" step="0.05" value="${l.scale}" oninput="updateProp('scale', Number(this.value))" />
+          <input type="range" min="0.1" max="3" step="0.05" value="${l.scale}" oninput="updateProp('scale', Number(this.value)); this.previousElementSibling.textContent='Skala ('+this.value+'x)'" />
         </div>
         <div class="field">
           <label>Opasitas (${Math.round(l.opacity * 100)}%)</label>
-          <input type="range" min="0.1" max="1" step="0.05" value="${l.opacity}" oninput="updateProp('opacity', Number(this.value))" />
+          <input type="range" min="0.1" max="1" step="0.05" value="${l.opacity}" oninput="updateProp('opacity', Number(this.value)); this.previousElementSibling.textContent='Opasitas ('+Math.round(this.value*100)+'%)'" />
         </div>`;
     }
 
@@ -916,7 +829,7 @@
       html += `
         <div class="field full">
           <label>Volume (${Math.round((l.volume ?? 1) * 100)}%)</label>
-          <input type="range" min="0" max="1" step="0.05" value="${l.volume ?? 1}" oninput="updateProp('volume', Number(this.value))" />
+          <input type="range" min="0" max="1" step="0.05" value="${l.volume ?? 1}" oninput="updateProp('volume', Number(this.value)); this.previousElementSibling.textContent='Volume ('+Math.round(this.value*100)+'%)'" />
         </div>`;
     }
 
@@ -933,7 +846,7 @@
   }
 
   function updateDuration(sec) {
-    totalFrames = Math.max(30, Number(sec) * FPS);
+    totalFrames = Math.max(30, Math.round(Number(sec) * FPS));
     document.getElementById('scrubber').max = totalFrames;
     if (currentFrame > totalFrames) currentFrame = totalFrames;
     drawFrame();
@@ -1074,55 +987,98 @@
     drawFrame();
   }
 
-  function loadCleopatraPreset() {
-    customRenderFn = renderCleopatraDefault;
-    engineMode = 'ai-code';
-    totalFrames = 1380;
-    document.getElementById('scrubber').max = 1380;
-    document.getElementById('totalSeconds').value = 46;
-    document.getElementById('modeBadge').textContent = 'MODE: CLEOPATRA 46S';
-    document.getElementById('codeStatus').textContent = 'Animasi Cleopatra (46 detik) aktif.';
+  function clearAICode() {
+    customRenderFn = null;
+    engineMode = 'layers';
+    document.getElementById('aiCodeInput').value = '';
+    document.getElementById('modeBadge').textContent = 'MODE: LAYER STUDIO';
+    document.getElementById('switchModeBtn').style.display = 'none';
+    document.getElementById('codeStatus').textContent = 'Kanvas kembali ke mode layer bersih.';
     closeCodeModal();
     drawFrame();
   }
 
   function stripTypeScriptSyntax(src) {
     let code = src;
+    // Hapus import & export
     code = code.replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?/gm, '');
     code = code.replace(/^\s*import\s+['"][^'"]+['"];?/gm, '');
     code = code.replace(/export\s+default\s+/g, 'const MainComp = ');
     code = code.replace(/export\s+(const|function|let|var)\s+/g, '$1 ');
-    code = code.replace(/^\s*(interface|type)\s+\w+[\s\S]*?\n\}/gm, '');
-    code = code.replace(/:\s*React\.FC(<[^>]+>)?/g, '');
-    code = code.replace(/\(\{\s*frame\s*,\s*fps\s*\}\s*:\s*\{[^}]+\}\)/g, '({ frame, fps })');
-    code = code.replace(/\s+as\s+(const|number|string|boolean|any|React\.CSSProperties)/g, '');
+
+    // Hapus interface & type declarations
+    code = code.replace(/^\s*(?:export\s+)?(?:interface|type)\s+\w+[\s\S]*?\n\}/gm, '');
+    code = code.replace(/^\s*(?:export\s+)?type\s+\w+\s*=\s*[^;]+;/gm, '');
+
+    // Hapus anotasi tipe variabel & parameter
+    code = code.replace(/:\s*React\.FC(?:<[^>]+>)?/g, '');
+    code = code.replace(/:\s*React\.CSSProperties/g, '');
+    code = code.replace(/(\w+)\s*\??:\s*(?:number|string|boolean|any|void|unknown|object|ReactNode|JSX\.Element)(?:\[\])?/g, '$1');
+    code = code.replace(/\)\s*:\s*(?:JSX\.Element|React\.ReactNode|void|number|string|boolean|any)\s*=>/g, ') =>');
+    code = code.replace(/\)\s*:\s*(?:JSX\.Element|React\.ReactNode|void)\s*\{/g, ') {');
+    code = code.replace(/\s+as\s+(?:const|number|string|boolean|any|React\.CSSProperties)/g, '');
     return code;
   }
 
-  function simpleJSXToJS(code) {
-    return code
-      .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-      .replace(/<([A-Za-z0-9_]+)([^>]*?)\/>/g, (_, tag, attrs) => {
-        const isComp = /^[A-Z]/.test(tag);
-        return `h(${isComp ? tag : `'${tag}'`}, ${parseAttrs(attrs)})`;
-      })
-      .replace(/<([A-Za-z0-9_]+)([^>]*)>/g, (_, tag, attrs) => {
-        const isComp = /^[A-Z]/.test(tag);
-        return `h(${isComp ? tag : `'${tag}'`}, ${parseAttrs(attrs)}, `;
-      })
-      .replace(/<\/([A-Za-z0-9_]+)>/g, ')');
+  function transformJSX(code) {
+    let out = code.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+    // Ubah <Comp.Sub ... /> atau <Comp ... />
+    out = out.replace(/<([A-Za-z0-9_.]+)([^>]*?)\/>/g, (_, tag, attrs) => {
+      const target = /^[A-Z]/.test(tag) ? tag : `'${tag}'`;
+      return `h(${target}, ${parseAttrs(attrs)})`;
+    });
+    // Ubah tag pembuka <Comp.Sub ...> atau <div ...>
+    out = out.replace(/<([A-Za-z0-9_.]+)([^>]*)>/g, (_, tag, attrs) => {
+      const target = /^[A-Z]/.test(tag) ? tag : `'${tag}'`;
+      return `h(${target}, ${parseAttrs(attrs)}, `;
+    });
+    // Ubah tag penutup </Comp.Sub> atau </div>
+    out = out.replace(/<\/([A-Za-z0-9_.]+)>/g, ')');
+    // Bersihkan kurung kurawal ekspresi JSX sederhana di dalam children: , {expr}) -> , expr)
+    out = out.replace(/,\s*\{([^{}]+)\}\s*\)/g, ', $1)');
+    out = out.replace(/,\s*\{([^{}]+)\}\s*,/g, ', $1,');
+    return out;
   }
 
   function parseAttrs(attrStr) {
     const s = attrStr.trim();
     if (!s) return 'null';
     const props = [];
-    const regex = /(\w+)=(\{\{[\s\S]*?\}\}|\{[^}]*\}|"[^"]*"|'[^']*')/g;
-    let m;
-    while ((m = regex.exec(s)) !== null) {
-      let val = m[2];
-      if (val.startsWith('{') && val.endsWith('}')) val = val.slice(1, -1);
-      props.push(`${m[1]}: ${val}`);
+    let i = 0;
+    while (i < s.length) {
+      while (i < s.length && /\s/.test(s[i])) i++;
+      if (i >= s.length) break;
+      const nameStart = i;
+      while (i < s.length && /[A-Za-z0-9_-]/.test(s[i])) i++;
+      const name = s.slice(nameStart, i);
+      if (!name) { i++; continue; }
+      while (i < s.length && /\s/.test(s[i])) i++;
+      if (s[i] !== '=') {
+        props.push(`"${name}": true`);
+        continue;
+      }
+      i++; // lewati '='
+      while (i < s.length && /\s/.test(s[i])) i++;
+      if (s[i] === '{') {
+        let depth = 0;
+        const valStart = i + 1;
+        while (i < s.length) {
+          if (s[i] === '{') depth++;
+          else if (s[i] === '}') {
+            depth--;
+            if (depth === 0) { i++; break; }
+          }
+          i++;
+        }
+        const val = s.slice(valStart, i - 1);
+        props.push(`"${name}": (${val})`);
+      } else if (s[i] === '"' || s[i] === "'") {
+        const quote = s[i++];
+        const valStart = i;
+        while (i < s.length && s[i] !== quote) i++;
+        const val = s.slice(valStart, i++);
+        props.push(`"${name}": ${JSON.stringify(val)}`);
+      }
     }
     return props.length ? `{ ${props.join(', ')} }` : 'null';
   }
@@ -1137,9 +1093,23 @@
 
     try {
       const noTS = stripTypeScriptSyntax(raw);
-      const jsCode = simpleJSXToJS(noTS);
-      const match = noTS.match(/(?:const|function)\s+([A-Z]\w*)/);
-      const compName = match ? match[1] : 'MyComposition';
+      const jsCode = transformJSX(noTS);
+
+      // Cari nama komponen utama (prioritas MainComp, MyComposition, atau komponen huruf besar terakhir)
+      const allComps = [...noTS.matchAll(/(?:const|function)\s+([A-Z]\w*)/g)].map(m => m[1]);
+      const compName = allComps.includes('MainComp')
+        ? 'MainComp'
+        : allComps.includes('MyComposition')
+          ? 'MyComposition'
+          : (allComps[allComps.length - 1] || 'MyComposition');
+
+      // Cek apakah kode memiliki TOTAL / FPS untuk durasi otomatis
+      const totalMatch = noTS.match(/const\s+TOTAL\s*=\s*(\d+)/);
+      if (totalMatch) {
+        totalFrames = Number(totalMatch[1]);
+        document.getElementById('scrubber').max = totalFrames;
+        document.getElementById('totalSeconds').value = (totalFrames / FPS).toFixed(1);
+      }
 
       const h = (type, props, ...children) => ({
         type,
@@ -1148,12 +1118,26 @@
       });
 
       const factory = new Function(
-        'h', 'useCurrentFrame', 'useVideoConfig', 'interpolate', 'spring',
+        'React', 'h', 'useCurrentFrame', 'useVideoConfig', 'interpolate', 'spring',
         'AbsoluteFill', 'Sequence', 'Img', 'Video', 'Audio', 'staticFile',
         `${jsCode}; return typeof ${compName} !== 'undefined' ? ${compName} : null;`
       );
 
       customRenderFn = (c2d, frame, durationInFrames, fps, uploadedLayers) => {
+        const ReactMock = {
+          createElement: h,
+          createContext: (def) => {
+            const Ctx = { _val: def };
+            Ctx.Provider = (p) => {
+              Ctx._val = p?.value ?? def;
+              return h('div', null, ...(Array.isArray(p?.children) ? p.children : [p?.children]));
+            };
+            return Ctx;
+          },
+          useContext: (Ctx) => Ctx?._val,
+          useMemo: (fn) => fn(),
+          Fragment: (p) => h('div', null, ...(Array.isArray(p?.children) ? p.children : [p?.children]))
+        };
         const useCurrentFrame = () => frame;
         const useVideoConfig = () => ({ width: 1080, height: 1920, fps, durationInFrames });
         const staticFile = (n) => n;
@@ -1172,7 +1156,7 @@
         const Audio = () => null;
 
         const Comp = factory(
-          h, useCurrentFrame, useVideoConfig, interpolate, spring,
+          ReactMock, h, useCurrentFrame, useVideoConfig, interpolate, spring,
           AbsoluteFill, Sequence, Img, Video, Audio, staticFile
         );
         if (!Comp) throw new Error('Komponen utama tidak ditemukan.');
@@ -1182,6 +1166,8 @@
 
       engineMode = 'ai-code';
       document.getElementById('modeBadge').textContent = 'MODE: AI TSX ENGINE';
+      document.getElementById('switchModeBtn').style.display = 'inline-flex';
+      document.getElementById('switchModeBtn').textContent = 'Mode Layer';
       status.textContent = 'Kode berhasil dijalankan!';
       closeCodeModal();
       drawFrame();
@@ -1197,7 +1183,8 @@
       return;
     }
     if (typeof node.type === 'function') {
-      renderVNode(c2d, node.type({ ...(node.props || {}), children: node.children }), box, uploadedLayers);
+      const mergedChildren = node.children?.length === 1 ? node.children[0] : node.children;
+      renderVNode(c2d, node.type({ ...(node.props || {}), children: mergedChildren }), box, uploadedLayers);
       return;
     }
 
@@ -1245,7 +1232,7 @@
     btn.disabled = true;
     pBar.style.display = 'block';
     pFill.style.width = '0%';
-    btnTxt.textContent = '⏳ Merender (0%)';
+    btnTxt.textContent = 'Merender (0%)';
 
     const stream = canvas.captureStream(FPS);
     try {
@@ -1302,7 +1289,7 @@
       currentFrame++;
       const pct = Math.min(100, Math.round((currentFrame / totalFrames) * 100));
       pFill.style.width = pct + '%';
-      btnTxt.textContent = `⏳ Merender (${pct}%)`;
+      btnTxt.textContent = `Merender (${pct}%)`;
 
       if (currentFrame > totalFrames) {
         clearInterval(interval);
