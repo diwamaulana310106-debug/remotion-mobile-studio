@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Remotion Web Studio</title>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-strong: rgba(15, 19, 28, 0.92);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-glow: rgba(224, 242, 254, 0.34);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e0f2fe;
+      --accent-bg: rgba(224, 242, 254, 0.14);
+      --danger: #fca5a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #131a29 0%, #080a0f 55%, #050609 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(10, 13, 20, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #090d16;
+      border-color: var(--accent);
+      box-shadow: 0 4px 18px rgba(224, 242, 254, 0.22);
+    }
+
+    .btn-ghost-accent {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--border-glow);
+    }
+
+    svg.icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 12px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    @media (min-width: 768px) {
+      .workspace {
+        grid-template-columns: 340px 1fr;
+        align-items: start;
+      }
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .canvas-shell {
+      position: relative;
+      width: 236px;
+      height: 420px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-glow);
+      background: #000;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mode-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(8, 10, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .transport {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 14px;
+    }
+
+    .transport input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 4px;
+    }
+
+    .time-label {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      min-width: 74px;
+      text-align: right;
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .add-btn {
+      flex-direction: column;
+      padding: 11px 4px;
+      font-size: 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .add-btn svg.icon {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .layer-item.active {
+      background: var(--accent-bg);
+      border-color: var(--border-glow);
+    }
+
+    .layer-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .field input, .field select {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .result-card {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(224, 242, 254, 0.08);
+      border: 1px solid var(--border-glow);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .result-card video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 6, 10, 0.82);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-glow);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .code-area {
+      width: 100%;
+      height: 230px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      color: #e0f2fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .status-msg {
+      font-size: 11.5px;
+      color: var(--accent);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>REMOTION STUDIO</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost-accent" onclick="openCodeModal()">
+      <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      <span>Kode AI</span>
+    </button>
+    <button class="btn btn-accent" id="renderBtn" onclick="startRender()">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <span>Render</span>
+    </button>
+  </div>
+</header>
+
+<div class="workspace">
+  <div class="glass-card stage-wrap">
+    <div class="canvas-shell">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div class="mode-badge" id="modeBadge">MODE: CLEOPATRA 46S</div>
+    </div>
+
+    <div class="transport">
+      <button class="btn" id="playBtn" onclick="togglePlay()" style="padding:7px 10px;">
+        <svg class="icon" id="playIcon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      </button>
+      <input type="range" id="scrubber" min="0" max="1380" value="0" oninput="seekFrame(this.value)" />
+      <span class="time-label" id="timeLabel">0.0s / 46.0s</span>
+    </div>
+
+    <div class="inspector-grid" style="width:100%;">
+      <div class="field">
+        <label>Durasi Total (Detik)</label>
+        <input type="number" id="totalSeconds" value="46" min="1" max="300" onchange="updateDuration(this.value)" />
+      </div>
+      <div class="field">
+        <label>Warna Latar</label>
+        <input type="color" id="bgColor" value="#090d16" style="height:33px;padding:2px;" oninput="drawFrame()" />
+      </div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--accent);">Video Siap Disimpan</span>
+        <button class="btn" style="padding:4px 8px;" onclick="document.getElementById('resultCard').style.display='none'">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <video id="resultVideo" controls playsinline></video>
+      <a id="downloadLink" class="btn btn-accent" style="text-decoration:none;" download="remotion-video.webm">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>Simpan Video ke HP</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <p class="section-title">Tambah Media & Layer</p>
+    <div class="add-grid">
+      <button class="btn add-btn" onclick="triggerUpload('image')">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span>+ Foto</span>
+      </button>
+      <button class="btn add-btn" onclick="triggerUpload('video')">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+        <span>+ Video</span>
+      </button>
+      <button class="btn add-btn" onclick="triggerUpload('audio')">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+        <span>+ Audio</span>
+      </button>
+      <button class="btn add-btn" onclick="addTextLayer()">
+        <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+        <span>+ Teks</span>
+      </button>
+    </div>
+
+    <input type="file" id="fileInput" hidden onchange="handleFileUpload(event)" />
+
+    <div class="section-title">
+      <span>Daftar Aset & Layer</span>
+      <button class="btn" id="switchModeBtn" style="padding:4px 8px;font-size:10px;" onclick="toggleEngineMode()">Mode Layer</button>
+    </div>
+    <div class="layer-list" id="layerList"></div>
+
+    <div id="inspectorBox">
+      <p class="section-title">Pengaturan Layer Terpilih</p>
+      <div id="inspectorContent" style="font-size:12px;color:var(--muted);">
+        Unggah Audio Voice Over atau pilih layer untuk diedit.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Paste Kode AI -->
+<div class="modal-backdrop" id="codeModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:13.5px;">Paste Kode AI (Claude / ChatGPT / Gemini)</strong>
+      <button class="btn" onclick="closeCodeModal()" style="padding:5px 8px;">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.4;">
+      Mendukung penuh kode TSX/JSX multi-baris dari Claude, OpenAI, maupun Gemini secara offline di HP.
+    </p>
+    <textarea class="code-area" id="aiCodeInput" spellcheck="false" placeholder="Tempel kode Composition.tsx di sini..."></textarea>
+    <div class="status-msg" id="codeStatus"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="btn" onclick="loadCleopatraPreset()">Isi Kode Cleopatra (46s)</button>
+      <button class="btn btn-accent" onclick="compileAndRunAICode()">Jalankan Kode di Kanvas</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const FPS = 30;
+  let totalFrames = 1380;
+  let currentFrame = 0;
+  let isPlaying = false;
+  let rafId = null;
+  let lastTick = 0;
+  let engineMode = 'ai-code';
+  let customRenderFn = null;
+
+  let layers = [
+    {
+      id: 'txt-1',
+      type: 'text',
+      name: 'Watermark Channel',
+      text: '@BEDAH.DUNIA',
+      x: 540,
+      y: 1740,
+      scale: 0.7,
+      rotation: 0,
+      opacity: 0.65,
+      startFrame: 0,
+      duration: 1380,
+      color: '#e0f2fe',
+      bgPill: false,
+      fontSize: 36,
+      anim: 'none'
+    }
+  ];
+  let selectedId = 'txt-1';
+  let uploadTargetType = 'audio';
+
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+
+  function interpolate(input, inputRange, outputRange, options = {}) {
+    let idx = 0;
+    for (let i = 0; i < inputRange.length - 1; i++) {
+      if (input >= inputRange[i]) idx = i;
+    }
+    const inMin = inputRange[idx];
+    const inMax = inputRange[idx + 1] ?? inMin + 1;
+    const outMin = outputRange[idx];
+    const outMax = outputRange[idx + 1] ?? outMin;
+    let t = (input - inMin) / (inMax - inMin || 1);
+    if (options.extrapolateLeft === 'clamp' && t < 0) t = 0;
+    if (options.extrapolateRight === 'clamp' && t > 1) t = 1;
+    if (options.extrapolate === 'clamp') t = Math.max(0, Math.min(1, t));
+    return outMin + t * (outMax - outMin);
+  }
+
+  function spring({ frame, fps = 30, config = {} }) {
+    const damping = config.damping ?? 10;
+    const stiffness = config.stiffness ?? 100;
+    const t = Math.max(0, frame / fps);
+    const omega = Math.sqrt(stiffness);
+    const zeta = damping / (2 * Math.sqrt(stiffness));
+    if (zeta < 1) {
+      const omegaD = omega * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * omega * t) * (Math.cos(omegaD * t) + (zeta * omega / omegaD) * Math.sin(omegaD * t));
+    }
+    return 1 - Math.exp(-omega * t) * (1 + omega * t);
+  }
+
+  function renderCleopatraDefault(c2d, frame, dur, fps) {
+    const bgShift = interpolate(frame, [0, 1380], [0, -180]);
+    c2d.fillStyle = 'rgba(56, 189, 248, 0.08)';
+    c2d.beginPath();
+    c2d.arc(540, 620 + bgShift, 400, 0, Math.PI * 2);
+    c2d.fill();
+
+    drawRoundBox(c2d, 340, 90, 400, 54, 27, 'rgba(224,242,254,0.1)', null);
+    drawCenteredText(c2d, 'BEDAH SEJARAH', 540, 117, 24, '#e0f2fe', 'bold');
+
+    if (frame < 210) {
+      const pop = spring({ frame, fps, config: { damping: 12, stiffness: 120 } });
+      const subFade = interpolate(frame, [30, 55], [0, 1], { extrapolateRight: 'clamp' });
+      const badgePop = spring({ frame: Math.max(0, frame - 95), fps, config: { damping: 10 } });
+
+      c2d.save();
+      c2d.translate(540, 600);
+      c2d.scale(pop, pop);
+      drawRoundBox(c2d, -450, -180, 900, 360, 36, 'rgba(255,255,255,0.06)', 'rgba(224,242,254,0.25)');
+      drawCenteredText(c2d, 'CLEOPATRA LEBIH DEKAT', 0, -40, 54, '#ffffff', '800');
+      drawCenteredText(c2d, 'KE ZAMAN iPHONE', 0, 45, 54, '#38bdf8', '800');
+      c2d.restore();
+
+      c2d.save();
+      c2d.globalAlpha = subFade;
+      drawCenteredText(c2d, 'Daripada ke Piramida Giza?', 540, 880, 38, '#94a3b8', '600');
+      c2d.restore();
+
+      c2d.save();
+      c2d.translate(540, 1095);
+      c2d.scale(badgePop, badgePop);
+      drawRoundBox(c2d, -280, -55, 560, 110, 28, '#38bdf8', null);
+      drawCenteredText(c2d, 'KOK BISA? MARI HITUNG', 0, 0, 40, '#090d16', '800');
+      c2d.restore();
+    } else if (frame < 480) {
+      const f = frame - 210;
+      const cardScale = spring({ frame: f, fps, config: { damping: 13 } });
+      const textFade = interpolate(f, [20, 45], [0, 1], { extrapolateRight: 'clamp' });
+
+      c2d.save();
+      c2d.globalAlpha = textFade;
+      drawCenteredText(c2d, 'MESIR KUNO • MASA CLEOPATRA', 540, 410, 40, '#e0f2fe', 'bold');
+      c2d.restore();
+
+      c2d.save();
+      c2d.translate(540, 740);
+      c2d.scale(cardScale, cardScale);
+      drawRoundBox(c2d, -400, -220, 800, 440, 40, 'rgba(251, 191, 36, 0.14)', 'rgba(251, 191, 36, 0.4)');
+      drawCenteredText(c2d, '30 SM', 0, 0, 124, '#fbbf24', '800');
+      c2d.restore();
+
+      c2d.save();
+      c2d.globalAlpha = textFade;
+      drawCenteredText(c2d, '30 Tahun Sebelum Masehi', 540, 1080, 36, '#cbd5e1', '500');
+      c2d.restore();
+    } else if (frame < 720) {
+      const f = frame - 480;
+      const slideY = interpolate(f, [0, 25], [80, 0], { extrapolateRight: 'clamp' });
+      const alpha = interpolate(f, [0, 20], [0, 1], { extrapolateRight: 'clamp' });
+      const barGrow = interpolate(f, [30, 95], [0, 760], { extrapolateRight: 'clamp' });
+
+      c2d.save();
+      c2d.globalAlpha = alpha;
+      drawCenteredText(c2d, 'PIRAMIDA AGUNG GIZA', 540, 390 + slideY, 44, '#e0f2fe', 'bold');
+      drawRoundBox(c2d, 140, 490 + slideY, 800, 340, 36, 'rgba(245, 158, 11, 0.16)', 'rgba(245, 158, 11, 0.45)');
+      drawCenteredText(c2d, '2.560 SM', 540, 660 + slideY, 104, '#f59e0b', '800');
+
+      drawRoundBox(c2d, 160, 900, 760, 36, 18, 'rgba(255,255,255,0.1)', null);
+      if (barGrow > 0) drawRoundBox(c2d, 160, 900, barGrow, 36, 18, '#f59e0b', null);
+      drawCenteredText(c2d, 'Jarak: ± 2.500 Tahun', 540, 1040, 48, '#ffffff', 'bold');
+      c2d.restore();
+    } else if (frame < 1080) {
+      const f = frame - 720;
+      const iphonePop = spring({ frame: f, fps, config: { damping: 12 } });
+      const bar1 = interpolate(f, [40, 110], [0, 780], { extrapolateRight: 'clamp' });
+      const bar2 = interpolate(f, [70, 140], [0, 620], { extrapolateRight: 'clamp' });
+      const verdictPop = spring({ frame: Math.max(0, f - 160), fps, config: { damping: 11 } });
+
+      c2d.save();
+      c2d.translate(540, 410);
+      c2d.scale(iphonePop, iphonePop);
+      drawRoundBox(c2d, -400, -130, 800, 260, 34, 'rgba(56, 189, 248, 0.16)', 'rgba(56, 189, 248, 0.45)');
+      drawCenteredText(c2d, 'iPHONE PERTAMA • 2007', 0, 0, 56, '#38bdf8', '800');
+      c2d.restore();
+
+      drawCenteredText(c2d, 'Piramida → Cleopatra: 2.500 Tahun', 540, 650, 32, '#f59e0b', 'bold');
+      if (bar1 > 0) drawRoundBox(c2d, 150, 690, bar1, 34, 17, '#f59e0b', null);
+
+      drawCenteredText(c2d, 'Cleopatra → iPhone: 2.000 Tahun', 540, 810, 32, '#38bdf8', 'bold');
+      if (bar2 > 0) drawRoundBox(c2d, 150, 850, bar2, 34, 17, '#38bdf8', null);
+
+      c2d.save();
+      c2d.translate(540, 1080);
+      c2d.scale(verdictPop, verdictPop);
+      drawRoundBox(c2d, -420, -100, 840, 200, 34, '#e0f2fe', null);
+      drawCenteredText(c2d, 'SELISIH 500 TAHUN', 0, -24, 48, '#090d16', '800');
+      drawCenteredText(c2d, 'LEBIH DEKAT KE iPHONE', 0, 36, 40, '#090d16', '700');
+      c2d.restore();
+    } else {
+      const f = frame - 1080;
+      const fade = interpolate(f, [0, 25], [0, 1], { extrapolateRight: 'clamp' });
+      const ctaPop = spring({ frame: Math.max(0, f - 90), fps, config: { damping: 12 } });
+
+      c2d.save();
+      c2d.globalAlpha = fade;
+      drawRoundBox(c2d, 110, 460, 860, 320, 36, 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.18)');
+      drawCenteredText(c2d, 'SEJARAH MANUSIA', 540, 585, 52, '#ffffff', '800');
+      drawCenteredText(c2d, 'JAUH LEBIH PANJANG', 540, 655, 48, '#38bdf8', '800');
+      c2d.restore();
+
+      c2d.save();
+      c2d.translate(540, 955);
+      c2d.scale(ctaPop, ctaPop);
+      drawRoundBox(c2d, -370, -75, 740, 150, 32, '#38bdf8', null);
+      drawCenteredText(c2d, 'SIMPAN & BAGIKAN', 0, 0, 42, '#090d16', '800');
+      c2d.restore();
+    }
+
+    drawRoundBox(c2d, 90, 1840, 900, 10, 5, 'rgba(255,255,255,0.12)', null);
+    const progW = interpolate(frame, [0, 1380], [0, 900], { extrapolateRight: 'clamp' });
+    if (progW > 0) drawRoundBox(c2d, 90, 1840, progW, 10, 5, '#38bdf8', null);
+  }
+
+  function drawRoundBox(c2d, x, y, w, h, r, fill, stroke) {
+    c2d.beginPath();
+    c2d.roundRect(x, y, w, h, r);
+    if (fill) { c2d.fillStyle = fill; c2d.fill(); }
+    if (stroke) { c2d.strokeStyle = stroke; c2d.lineWidth = 3; c2d.stroke(); }
+  }
+
+  function drawCenteredText(c2d, text, x, y, size, color, weight) {
+    c2d.fillStyle = color;
+    c2d.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    c2d.textAlign = 'center';
+    c2d.textBaseline = 'middle';
+    c2d.fillText(text, x, y);
+  }
+
+  customRenderFn = renderCleopatraDefault;
+
+  function triggerUpload(type) {
+    uploadTargetType = type;
+    const inp = document.getElementById('fileInput');
+    inp.accept = type === 'image' ? 'image/*' : type === 'video' ? 'video/*' : 'audio/*';
+    inp.value = '';
+    inp.click();
+  }
+
+  function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const id = uploadTargetType + '-' + Date.now();
+
+    if (uploadTargetType === 'image') {
+      const img = new Image();
+      img.onload = () => {
+        const fitScale = Math.min(900 / img.width, 1400 / img.height, 1.5);
+        layers.push({
+          id, type: 'image', name: file.name, url, el: img,
+          x: 540, y: 960, scale: Number(fitScale.toFixed(2)), rotation: 0, opacity: 1,
+          startFrame: currentFrame, duration: Math.max(60, totalFrames - currentFrame)
+        });
+        selectedId = id;
+        renderLayerList();
+        renderInspector();
+        drawFrame();
+      };
+      img.src = url;
+    } else if (uploadTargetType === 'video') {
+      const vid = document.createElement('video');
+      vid.src = url;
+      vid.playsInline = true;
+      vid.preload = 'auto';
+      vid.onloadedmetadata = () => {
+        const fitScale = Math.min(1080 / vid.videoWidth, 1920 / vid.videoHeight, 1.5);
+        layers.push({
+          id, type: 'video', name: file.name, url, el: vid,
+          x: 540, y: 960, scale: Number(fitScale.toFixed(2)), rotation: 0, opacity: 1,
+          volume: 1, startFrame: currentFrame, duration: Math.min(totalFrames, Math.ceil(vid.duration * FPS))
+        });
+        selectedId = id;
+        renderLayerList();
+        renderInspector();
+        drawFrame();
+      };
+    } else if (uploadTargetType === 'audio') {
+      const aud = document.createElement('audio');
+      aud.src = url;
+      aud.preload = 'auto';
+      aud.onloadedmetadata = () => {
+        const durFrames = Math.ceil(aud.duration * FPS);
+        if (durFrames > totalFrames) {
+          totalFrames = durFrames;
+          document.getElementById('scrubber').max = totalFrames;
+          document.getElementById('totalSeconds').value = Math.ceil(durFrames / FPS);
+        }
+        layers.push({
+          id, type: 'audio', name: file.name, url, el: aud,
+          volume: 1, startFrame: 0, duration: durFrames
+        });
+        selectedId = id;
+        renderLayerList();
+        renderInspector();
+        drawFrame();
+      };
+    }
+  }
+
+  function addTextLayer() {
+    const id = 'txt-' + Date.now();
+    layers.push({
+      id, type: 'text', name: 'Teks Overlay', text: 'TEKS BARU',
+      x: 540, y: 960, scale: 1, rotation: 0, opacity: 1,
+      startFrame: currentFrame, duration: Math.max(60, totalFrames - currentFrame),
+      color: '#ffffff', bgPill: true, fontSize: 60, anim: 'pop'
+    });
+    selectedId = id;
+    renderLayerList();
+    renderInspector();
+    drawFrame();
+  }
+
+  function deleteLayer(id, ev) {
+    ev.stopPropagation();
+    const l = layers.find(x => x.id === id);
+    if (l && l.el && (l.type === 'video' || l.type === 'audio')) l.el.pause();
+    layers = layers.filter(x => x.id !== id);
+    if (selectedId === id) selectedId = layers[0]?.id || null;
+    renderLayerList();
+    renderInspector();
+    drawFrame();
+  }
+
+  function renderLayerList() {
+    const box = document.getElementById('layerList');
+    if (!layers.length) {
+      box.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:8px;">Belum ada aset/layer.</div>';
+      return;
+    }
+    box.innerHTML = layers.map(l => `
+      <div class="layer-item ${l.id === selectedId ? 'active' : ''}" onclick="selectLayer('${l.id}')">
+        <div>
+          <div><strong>${l.name}</strong> <span style="font-size:10px;color:var(--accent);">(${l.type})</span></div>
+          <div class="layer-meta">Frame ${l.startFrame} – ${l.startFrame + l.duration}</div>
+        </div>
+        <button class="btn" style="padding:5px 8px;color:var(--danger);" onclick="deleteLayer('${l.id}', event)">Hapus</button>
+      </div>
+    `).join('');
+  }
+
+  function selectLayer(id) {
+    selectedId = id;
+    renderLayerList();
+    renderInspector();
+  }
+
+  function renderInspector() {
+    const box = document.getElementById('inspectorContent');
+    const l = layers.find(x => x.id === selectedId);
+    if (!l) {
+      box.innerHTML = 'Pilih aset atau layer di atas untuk mengatur.';
+      return;
+    }
+    let html = `<div class="inspector-grid">
+      <div class="field full">
+        <label>Nama Aset</label>
+        <input type="text" value="${l.name}" oninput="updateProp('name', this.value)" />
+      </div>
+      <div class="field">
+        <label>Mulai (Frame)</label>
+        <input type="number" value="${l.startFrame}" min="0" oninput="updateProp('startFrame', Number(this.value))" />
+      </div>
+      <div class="field">
+        <label>Durasi (Frame)</label>
+        <input type="number" value="${l.duration}" min="1" oninput="updateProp('duration', Number(this.value))" />
+      </div>`;
+
+    if (l.type === 'text') {
+      html += `
+        <div class="field full">
+          <label>Isi Teks</label>
+          <input type="text" value="${l.text}" oninput="updateProp('text', this.value)" />
+        </div>
+        <div class="field">
+          <label>Ukuran Font</label>
+          <input type="number" value="${l.fontSize}" min="16" max="180" oninput="updateProp('fontSize', Number(this.value))" />
+        </div>
+        <div class="field">
+          <label>Animasi Masuk</label>
+          <select onchange="updateProp('anim', this.value)">
+            <option value="pop" ${l.anim==='pop'?'selected':''}>Pop Spring</option>
+            <option value="slide" ${l.anim==='slide'?'selected':''}>Slide Up</option>
+            <option value="fade" ${l.anim==='fade'?'selected':''}>Fade In</option>
+            <option value="none" ${l.anim==='none'?'selected':''}>Statis</option>
+          </select>
+        </div>`;
+    }
+
+    if (l.type !== 'audio') {
+      html += `
+        <div class="field">
+          <label>Posisi X (${l.x})</label>
+          <input type="range" min="0" max="1080" value="${l.x}" oninput="updateProp('x', Number(this.value))" />
+        </div>
+        <div class="field">
+          <label>Posisi Y (${l.y})</label>
+          <input type="range" min="0" max="1920" value="${l.y}" oninput="updateProp('y', Number(this.value))" />
+        </div>
+        <div class="field">
+          <label>Skala (${l.scale}x)</label>
+          <input type="range" min="0.1" max="3" step="0.05" value="${l.scale}" oninput="updateProp('scale', Number(this.value))" />
+        </div>
+        <div class="field">
+          <label>Opasitas (${Math.round(l.opacity * 100)}%)</label>
+          <input type="range" min="0.1" max="1" step="0.05" value="${l.opacity}" oninput="updateProp('opacity', Number(this.value))" />
+        </div>`;
+    }
+
+    if (l.type === 'audio' || l.type === 'video') {
+      html += `
+        <div class="field full">
+          <label>Volume (${Math.round((l.volume ?? 1) * 100)}%)</label>
+          <input type="range" min="0" max="1" step="0.05" value="${l.volume ?? 1}" oninput="updateProp('volume', Number(this.value))" />
+        </div>`;
+    }
+
+    html += `</div>`;
+    box.innerHTML = html;
+  }
+
+  function updateProp(key, val) {
+    const l = layers.find(x => x.id === selectedId);
+    if (!l) return;
+    l[key] = val;
+    renderLayerList();
+    drawFrame();
+  }
+
+  function updateDuration(sec) {
+    totalFrames = Math.max(30, Number(sec) * FPS);
+    document.getElementById('scrubber').max = totalFrames;
+    if (currentFrame > totalFrames) currentFrame = totalFrames;
+    drawFrame();
+  }
+
+  function syncMediaElements(playing) {
+    layers.forEach(l => {
+      if (l.type === 'audio' || l.type === 'video') {
+        const el = l.el;
+        el.volume = l.volume ?? 1;
+        const active = currentFrame >= l.startFrame && currentFrame <= l.startFrame + l.duration;
+        if (!active) {
+          if (!el.paused) el.pause();
+          return;
+        }
+        const targetSec = (currentFrame - l.startFrame) / FPS;
+        if (Math.abs(el.currentTime - targetSec) > 0.15) {
+          el.currentTime = Math.min(targetSec, el.duration || targetSec);
+        }
+        if (playing && el.paused) el.play().catch(() => {});
+        else if (!playing && !el.paused) el.pause();
+      }
+    });
+  }
+
+  function drawFrame() {
+    document.getElementById('scrubber').value = currentFrame;
+    const curSec = (currentFrame / FPS).toFixed(1);
+    const totSec = (totalFrames / FPS).toFixed(1);
+    document.getElementById('timeLabel').textContent = `${curSec}s / ${totSec}s`;
+
+    ctx.clearRect(0, 0, 1080, 1920);
+    ctx.fillStyle = document.getElementById('bgColor').value;
+    ctx.fillRect(0, 0, 1080, 1920);
+
+    if (engineMode === 'ai-code' && typeof customRenderFn === 'function') {
+      try {
+        customRenderFn(ctx, currentFrame, totalFrames, FPS, layers);
+      } catch (err) {
+        drawCenteredText(ctx, 'Error Kode: ' + err.message, 540, 400, 32, '#fca5a5', 'bold');
+      }
+    }
+
+    layers.forEach(l => {
+      if (l.type === 'audio') return;
+      if (currentFrame < l.startFrame || currentFrame > l.startFrame + l.duration) return;
+      const localF = currentFrame - l.startFrame;
+
+      ctx.save();
+      let animScale = 1;
+      let animY = 0;
+      let animAlpha = l.opacity;
+
+      if (l.type === 'text') {
+        if (l.anim === 'pop') animScale = spring({ frame: localF, fps: FPS, config: { damping: 11, stiffness: 140 } });
+        else if (l.anim === 'slide') {
+          animY = interpolate(localF, [0, 14], [60, 0], { extrapolateRight: 'clamp' });
+          animAlpha *= interpolate(localF, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+        } else if (l.anim === 'fade') {
+          animAlpha *= interpolate(localF, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
+        }
+      }
+
+      ctx.globalAlpha = Math.max(0, Math.min(1, animAlpha));
+      ctx.translate(l.x, l.y + animY);
+      ctx.rotate((l.rotation * Math.PI) / 180);
+      ctx.scale(l.scale * animScale, l.scale * animScale);
+
+      if (l.type === 'image' && l.el.complete) {
+        ctx.drawImage(l.el, -l.el.width / 2, -l.el.height / 2);
+      } else if (l.type === 'video' && l.el.readyState >= 2) {
+        ctx.drawImage(l.el, -l.el.videoWidth / 2, -l.el.videoHeight / 2);
+      } else if (l.type === 'text') {
+        ctx.font = `800 ${l.fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (l.bgPill) {
+          const m = ctx.measureText(l.text);
+          drawRoundBox(ctx, -(m.width + 80) / 2, -(l.fontSize + 50) / 2, m.width + 80, l.fontSize + 50, 26, 'rgba(15,23,42,0.85)', 'rgba(224,242,254,0.35)');
+        }
+        ctx.fillStyle = l.color;
+        ctx.fillText(l.text, 0, 2);
+      }
+      ctx.restore();
+    });
+  }
+
+  function togglePlay() {
+    isPlaying = !isPlaying;
+    document.getElementById('playIcon').innerHTML = isPlaying
+      ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+      : '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+
+    if (isPlaying) {
+      if (currentFrame >= totalFrames) currentFrame = 0;
+      lastTick = performance.now();
+      syncMediaElements(true);
+      loop();
+    } else {
+      cancelAnimationFrame(rafId);
+      syncMediaElements(false);
+    }
+  }
+
+  function seekFrame(val) {
+    currentFrame = Number(val);
+    syncMediaElements(isPlaying);
+    drawFrame();
+  }
+
+  function loop(now = performance.now()) {
+    if (!isPlaying) return;
+    if (now - lastTick >= 1000 / FPS) {
+      lastTick = now;
+      currentFrame++;
+      if (currentFrame > totalFrames) currentFrame = 0;
+      syncMediaElements(true);
+      drawFrame();
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function openCodeModal() {
+    document.getElementById('codeModal').classList.add('open');
+  }
+  function closeCodeModal() {
+    document.getElementById('codeModal').classList.remove('open');
+  }
+
+  function toggleEngineMode() {
+    engineMode = engineMode === 'ai-code' ? 'layers' : 'ai-code';
+    document.getElementById('modeBadge').textContent = engineMode === 'ai-code' ? 'MODE: AI TSX ENGINE' : 'MODE: LAYER STUDIO';
+    document.getElementById('switchModeBtn').textContent = engineMode === 'ai-code' ? 'Mode Layer' : 'Mode Kode AI';
+    drawFrame();
+  }
+
+  function loadCleopatraPreset() {
+    customRenderFn = renderCleopatraDefault;
+    engineMode = 'ai-code';
+    totalFrames = 1380;
+    document.getElementById('scrubber').max = 1380;
+    document.getElementById('totalSeconds').value = 46;
+    document.getElementById('modeBadge').textContent = 'MODE: CLEOPATRA 46S';
+    document.getElementById('codeStatus').textContent = 'Animasi Cleopatra (46 detik) aktif.';
+    closeCodeModal();
+    drawFrame();
+  }
+
+  function stripTypeScriptSyntax(src) {
+    let code = src;
+    code = code.replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?/gm, '');
+    code = code.replace(/^\s*import\s+['"][^'"]+['"];?/gm, '');
+    code = code.replace(/export\s+default\s+/g, 'const MainComp = ');
+    code = code.replace(/export\s+(const|function|let|var)\s+/g, '$1 ');
+    code = code.replace(/^\s*(interface|type)\s+\w+[\s\S]*?\n\}/gm, '');
+    code = code.replace(/:\s*React\.FC(<[^>]+>)?/g, '');
+    code = code.replace(/\(\{\s*frame\s*,\s*fps\s*\}\s*:\s*\{[^}]+\}\)/g, '({ frame, fps })');
+    code = code.replace(/\s+as\s+(const|number|string|boolean|any|React\.CSSProperties)/g, '');
+    return code;
+  }
+
+  function simpleJSXToJS(code) {
+    return code
+      .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
+      .replace(/<([A-Za-z0-9_]+)([^>]*?)\/>/g, (_, tag, attrs) => {
+        const isComp = /^[A-Z]/.test(tag);
+        return `h(${isComp ? tag : `'${tag}'`}, ${parseAttrs(attrs)})`;
+      })
+      .replace(/<([A-Za-z0-9_]+)([^>]*)>/g, (_, tag, attrs) => {
+        const isComp = /^[A-Z]/.test(tag);
+        return `h(${isComp ? tag : `'${tag}'`}, ${parseAttrs(attrs)}, `;
+      })
+      .replace(/<\/([A-Za-z0-9_]+)>/g, ')');
+  }
+
+  function parseAttrs(attrStr) {
+    const s = attrStr.trim();
+    if (!s) return 'null';
+    const props = [];
+    const regex = /(\w+)=(\{\{[\s\S]*?\}\}|\{[^}]*\}|"[^"]*"|'[^']*')/g;
+    let m;
+    while ((m = regex.exec(s)) !== null) {
+      let val = m[2];
+      if (val.startsWith('{') && val.endsWith('}')) val = val.slice(1, -1);
+      props.push(`${m[1]}: ${val}`);
+    }
+    return props.length ? `{ ${props.join(', ')} }` : 'null';
+  }
+
+  function compileAndRunAICode() {
+    const raw = document.getElementById('aiCodeInput').value.trim();
+    const status = document.getElementById('codeStatus');
+    if (!raw) {
+      status.textContent = 'Tempel kode terlebih dahulu.';
+      return;
+    }
+
+    try {
+      const noTS = stripTypeScriptSyntax(raw);
+      const jsCode = simpleJSXToJS(noTS);
+      const match = noTS.match(/(?:const|function)\s+([A-Z]\w*)/);
+      const compName = match ? match[1] : 'MyComposition';
+
+      const h = (type, props, ...children) => ({
+        type,
+        props: props || {},
+        children: children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false)
+      });
+
+      const factory = new Function(
+        'h', 'useCurrentFrame', 'useVideoConfig', 'interpolate', 'spring',
+        'AbsoluteFill', 'Sequence', 'Img', 'Video', 'Audio', 'staticFile',
+        `${jsCode}; return typeof ${compName} !== 'undefined' ? ${compName} : null;`
+      );
+
+      customRenderFn = (c2d, frame, durationInFrames, fps, uploadedLayers) => {
+        const useCurrentFrame = () => frame;
+        const useVideoConfig = () => ({ width: 1080, height: 1920, fps, durationInFrames });
+        const staticFile = (n) => n;
+        const AbsoluteFill = (p, ...ch) => h('div', {
+          ...p,
+          style: { position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, ...(p?.style || {}) }
+        }, ...(p?.children ? [p.children] : ch));
+        const Sequence = (p, ...ch) => {
+          const from = p?.from || 0;
+          const dur = p?.durationInFrames || durationInFrames;
+          if (frame < from || frame >= from + dur) return null;
+          return h('div', p, ...(p?.children ? [p.children] : ch));
+        };
+        const Img = (p) => h('img', p);
+        const Video = (p) => h('video', p);
+        const Audio = () => null;
+
+        const Comp = factory(
+          h, useCurrentFrame, useVideoConfig, interpolate, spring,
+          AbsoluteFill, Sequence, Img, Video, Audio, staticFile
+        );
+        if (!Comp) throw new Error('Komponen utama tidak ditemukan.');
+        const tree = typeof Comp === 'function' ? Comp({}) : Comp;
+        renderVNode(c2d, tree, { x: 0, y: 0, w: 1080, h: 1920 }, uploadedLayers);
+      };
+
+      engineMode = 'ai-code';
+      document.getElementById('modeBadge').textContent = 'MODE: AI TSX ENGINE';
+      status.textContent = 'Kode berhasil dijalankan!';
+      closeCodeModal();
+      drawFrame();
+    } catch (err) {
+      status.textContent = 'Info parser: ' + err.message;
+    }
+  }
+
+  function renderVNode(c2d, node, box, uploadedLayers) {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(n => renderVNode(c2d, n, box, uploadedLayers));
+      return;
+    }
+    if (typeof node.type === 'function') {
+      renderVNode(c2d, node.type({ ...(node.props || {}), children: node.children }), box, uploadedLayers);
+      return;
+    }
+
+    const st = node.props?.style || {};
+    c2d.save();
+    if (st.opacity !== undefined) c2d.globalAlpha *= Number(st.opacity);
+
+    const w = typeof st.width === 'number' ? st.width : box.w;
+    const h = typeof st.height === 'number' ? st.height : box.h;
+    const x = typeof st.left === 'number' ? st.left : box.x + (box.w - w) / 2;
+    const y = typeof st.top === 'number' ? st.top : box.y + (box.h - h) / 2;
+
+    if (st.transform) {
+      c2d.translate(x + w / 2, y + h / 2);
+      const sc = st.transform.match(/scale\(([^)]+)\)/);
+      if (sc) c2d.scale(parseFloat(sc[1]), parseFloat(sc[1]));
+      c2d.translate(-(x + w / 2), -(y + h / 2));
+    }
+
+    if (st.backgroundColor) {
+      drawRoundBox(c2d, x, y, w, h, typeof st.borderRadius === 'number' ? st.borderRadius : 0, st.backgroundColor, null);
+    }
+
+    if (node.type === 'img' && node.props?.src) {
+      const asset = uploadedLayers.find(l => l.type === 'image' && node.props.src.includes(l.name));
+      if (asset && asset.el.complete) c2d.drawImage(asset.el, x, y, w, h);
+    }
+
+    const texts = (node.children || []).filter(c => typeof c === 'string' || typeof c === 'number');
+    if (texts.length) {
+      drawCenteredText(c2d, texts.join(''), x + w / 2, y + h / 2, st.fontSize || 46, st.color || '#ffffff', st.fontWeight || 'bold');
+    }
+
+    (node.children || []).filter(c => typeof c === 'object').forEach(ch => renderVNode(c2d, ch, { x, y, w, h }, uploadedLayers));
+    c2d.restore();
+  }
+
+  async function startRender() {
+    const btn = document.getElementById('renderBtn');
+    if (isPlaying) togglePlay();
+    btn.disabled = true;
+    btn.textContent = 'Merender...';
+
+    const stream = canvas.captureStream(FPS);
+    try {
+      const mediaLayers = layers.filter(l => (l.type === 'audio' || l.type === 'video') && l.el);
+      if (mediaLayers.length > 0) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = audioCtx.createMediaStreamDestination();
+        mediaLayers.forEach(l => {
+          try {
+            const srcNode = audioCtx.createMediaElementSource(l.el);
+            srcNode.connect(dest);
+            srcNode.connect(audioCtx.destination);
+          } catch (_) {}
+        });
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+      }
+    } catch (_) {}
+
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
+    const chunks = [];
+
+    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const resCard = document.getElementById('resultCard');
+      const resVid = document.getElementById('resultVideo');
+      const dlLink = document.getElementById('downloadLink');
+      resVid.src = url;
+      dlLink.href = url;
+      resCard.style.display = 'flex';
+      dlLink.click();
+      btn.disabled = false;
+      btn.textContent = 'Render';
+      syncMediaElements(false);
+    };
+
+    currentFrame = 0;
+    syncMediaElements(true);
+    drawFrame();
+    recorder.start();
+
+    const interval = setInterval(() => {
+      currentFrame++;
+      if (currentFrame > totalFrames) {
+        clearInterval(interval);
+        recorder.stop();
+        return;
+      }
+      syncMediaElements(true);
+      drawFrame();
+    }, 1000 / FPS);
+  }
+
+  renderLayerList();
+  renderInspector();
+  drawFrame();
+</script>
+</body>
+</html>
