@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#080a0f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Remotion Web Studio</title>
+  <title>Remotion Cloud Studio</title>
   <style>
     :root {
       --bg: #080a0f;
       --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(15, 19, 28, 0.95);
+      --glass-strong: rgba(15, 19, 28, 0.96);
       --border: rgba(255, 255, 255, 0.11);
-      --border-glow: rgba(224, 242, 254, 0.34);
+      --border-glow: rgba(56, 189, 248, 0.38);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #e0f2fe;
-      --accent-bg: rgba(224, 242, 254, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #4ade80;
       --danger: #fca5a5;
     }
 
@@ -52,7 +52,6 @@
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       gap: 8px;
-      width: 100%;
     }
 
     .brand {
@@ -62,7 +61,6 @@
       font-weight: 700;
       font-size: 13px;
       letter-spacing: 0.4px;
-      white-space: nowrap;
     }
 
     .brand-dot {
@@ -71,7 +69,6 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
-      flex-shrink: 0;
     }
 
     .header-actions {
@@ -97,16 +94,17 @@
     }
 
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-accent {
-      background: var(--accent);
+      background: #e0f2fe;
       color: #090d16;
-      border-color: var(--accent);
+      border-color: #e0f2fe;
       box-shadow: 0 4px 18px rgba(224, 242, 254, 0.22);
     }
 
-    .btn-ghost-accent {
-      background: var(--accent-bg);
+    .btn-ghost {
+      background: var(--accent-soft);
       color: var(--accent);
       border-color: var(--border-glow);
     }
@@ -130,7 +128,6 @@
       max-width: 520px;
       width: 100%;
       margin: 0 auto;
-      flex: 1;
     }
 
     .glass-card {
@@ -142,123 +139,6 @@
       -webkit-backdrop-filter: blur(16px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       width: 100%;
-      overflow: hidden;
-    }
-
-    .stage-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .canvas-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-    }
-
-    .canvas-shell {
-      position: relative;
-      width: 100%;
-      max-width: min(250px, 64vw);
-      aspect-ratio: 9 / 16;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border-glow);
-      background: #000;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-    }
-
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .mode-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(8, 10, 15, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-size: 9px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    .render-progress-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 3px;
-      overflow: hidden;
-      display: none;
-    }
-
-    .render-progress-fill {
-      width: 0%;
-      height: 100%;
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-      transition: width 0.1s linear;
-    }
-
-    .transport {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 14px;
-    }
-
-    .transport input[type="range"] {
-      flex: 1;
-      min-width: 0;
-      accent-color: var(--accent);
-      height: 4px;
-    }
-
-    .time-label {
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      color: var(--muted);
-      min-width: 72px;
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .add-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 12px;
-      width: 100%;
-    }
-
-    .add-btn {
-      flex-direction: column;
-      padding: 10px 4px;
-      font-size: 10.5px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      min-width: 0;
-    }
-
-    .add-btn svg.icon {
-      width: 18px;
-      height: 18px;
-      color: var(--accent);
-      margin-bottom: 3px;
     }
 
     .section-title {
@@ -266,67 +146,105 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--muted);
-      margin: 0 0 8px 0;
+      margin: 0 0 10px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
-    .layer-list {
+    .progress-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid var(--border-glow);
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: width 0.35s ease;
+    }
+
+    .stage-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: min(230px, 60vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      border: 1px solid var(--border-glow);
+      background: radial-gradient(circle at 50% 25%, #162238 0%, #06080e 85%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      background: rgba(8, 10, 15, 0.8);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .frame-info {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 180px;
-      overflow-y: auto;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-
-    .layer-item {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: 12px;
-      width: 100%;
     }
 
-    .layer-item-info {
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .frame-info strong {
+      font-size: 13px;
+      color: #fff;
     }
 
-    .layer-item.active {
-      background: var(--accent-bg);
-      border-color: var(--border-glow);
-    }
-
-    .layer-meta {
-      font-size: 10px;
+    .frame-info span {
+      font-size: 10.5px;
       color: var(--muted);
-      margin-top: 2px;
+      line-height: 1.4;
     }
 
-    .inspector-grid {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       width: 100%;
-    }
-
-    @media (max-width: 400px) {
-      .inspector-grid.mobile-stack {
-        grid-template-columns: minmax(0, 1fr);
-      }
     }
 
     .field {
@@ -334,67 +252,85 @@
       flex-direction: column;
       gap: 5px;
       min-width: 0;
-      width: 100%;
     }
 
     .field.full { grid-column: 1 / -1; }
 
     .field label {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .field input[type="text"],
-    .field input[type="number"],
-    .field select {
+    .field input, .field textarea {
       width: 100%;
       min-width: 0;
-      background: rgba(0, 0, 0, 0.42);
+      background: rgba(0, 0, 0, 0.45);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 12px;
+      padding: 10px 11px;
       color: var(--text);
-      font-size: 12px;
+      font-size: 12.5px;
       outline: none;
     }
 
-    .field input[type="color"] {
-      width: 100%;
-      min-width: 0;
-      height: 35px;
-      padding: 2px;
+    .field textarea {
+      height: 190px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .upload-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed var(--border-glow);
+      cursor: pointer;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid var(--border-glow);
+      font-size: 11.5px;
+      color: #bae6fd;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
       background: rgba(0, 0, 0, 0.42);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
     }
 
-    .field input[type="range"] {
-      width: 100%;
-      min-width: 0;
-      margin: 4px 0;
-      accent-color: #38bdf8;
-    }
-
-    .result-card {
-      margin-top: 6px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(224, 242, 254, 0.08);
-      border: 1px solid var(--border-glow);
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .result-card video {
-      width: 100%;
-      max-height: 220px;
-      border-radius: 12px;
-      background: #000;
+    .status-box a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .modal-backdrop {
@@ -413,7 +349,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 480px;
       background: var(--glass-strong);
       border: 1px solid var(--border-glow);
       border-radius: 22px;
@@ -422,27 +358,6 @@
       flex-direction: column;
       gap: 10px;
     }
-
-    .code-area {
-      width: 100%;
-      height: 230px;
-      background: rgba(0, 0, 0, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      color: #e0f2fe;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      line-height: 1.45;
-      resize: vertical;
-    }
-
-    .status-msg {
-      font-size: 11.5px;
-      color: var(--accent);
-      min-height: 16px;
-      word-break: break-word;
-    }
   </style>
 </head>
 <body>
@@ -450,860 +365,340 @@
 <header>
   <div class="brand">
     <span class="brand-dot"></span>
-    <span>REMOTION STUDIO</span>
+    <span>REMOTION CLOUD</span>
   </div>
   <div class="header-actions">
-    <button class="btn btn-ghost-accent" onclick="openCodeModal()">
-      <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-      <span>Kode AI</span>
+    <button class="btn btn-ghost" onclick="openConfigModal()">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span>GitHub</span>
     </button>
     <button class="btn btn-accent" id="renderBtn" onclick="startRender()">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-      <span id="renderBtnText">Render</span>
+      <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span id="renderBtnText">Render MP4</span>
     </button>
   </div>
 </header>
 
 <div class="workspace">
-  <!-- Bagian 1: Kanvas Preview & Timeline -->
-  <div class="glass-card stage-wrap">
-    <div class="canvas-container">
-      <div class="canvas-shell">
-        <canvas id="stage" width="1080" height="1920"></canvas>
-        <div class="mode-badge" id="modeBadge">MODE: LAYER STUDIO</div>
-      </div>
+  <!-- Progress Bar Render -->
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-head">
+      <span id="progressLabel">Menyiapkan Cloud Render...</span>
+      <span id="progressPct">0%</span>
     </div>
-
-    <!-- Bar Persentase Render -->
-    <div class="render-progress-bar" id="renderProgressBar">
-      <div class="render-progress-fill" id="renderProgressFill"></div>
-    </div>
-
-    <div class="transport">
-      <button class="btn" id="playBtn" onclick="togglePlay()" style="padding:7px 10px;flex-shrink:0;">
-        <svg class="icon" id="playIcon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-      </button>
-      <input type="range" id="scrubber" min="0" max="900" value="0" oninput="seekFrame(this.value)" />
-      <span class="time-label" id="timeLabel">0.0s / 30.0s</span>
-    </div>
-
-    <div class="inspector-grid" style="width:100%;">
-      <div class="field">
-        <label>Durasi Total (Detik)</label>
-        <input type="number" id="totalSeconds" value="30" min="1" max="300" step="0.1" onchange="updateDuration(this.value)" />
-      </div>
-      <div class="field">
-        <label>Warna Latar</label>
-        <input type="color" id="bgColor" value="#090d16" oninput="drawFrame()" />
-      </div>
-    </div>
-
-    <div class="result-card" id="resultCard">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;font-weight:700;color:var(--accent);">Video Siap Disimpan</span>
-        <button class="btn" style="padding:4px 8px;" onclick="document.getElementById('resultCard').style.display='none'">
-          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <video id="resultVideo" controls playsinline></video>
-      <a id="downloadLink" class="btn btn-accent" style="text-decoration:none;" download="remotion-video.webm">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        <span>Simpan Video ke HP</span>
-      </a>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
     </div>
   </div>
 
-  <!-- Bagian 2: Media, Layer & Inspector -->
+  <!-- Kartu Preview & Durasi -->
   <div class="glass-card">
-    <p class="section-title">Tambah Media & Layer</p>
-    <div class="add-grid">
-      <button class="btn add-btn" onclick="triggerUpload('image')">
-        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-        <span>+ Foto</span>
-      </button>
-      <button class="btn add-btn" onclick="triggerUpload('video')">
-        <svg class="icon" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-        <span>+ Video</span>
-      </button>
-      <button class="btn add-btn" onclick="triggerUpload('audio')">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
-        <span>+ Audio</span>
-      </button>
-      <button class="btn add-btn" onclick="addTextLayer()">
-        <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
-        <span>+ Teks</span>
-      </button>
-    </div>
-
-    <input type="file" id="fileInput" hidden onchange="handleFileUpload(event)" />
-
-    <div class="section-title">
-      <span>Daftar Aset & Layer</span>
-      <button class="btn" id="switchModeBtn" style="padding:4px 8px;font-size:10px;display:none;" onclick="toggleEngineMode()">Mode Layer</button>
-    </div>
-    <div class="layer-list" id="layerList"></div>
-
-    <div id="inspectorBox">
-      <p class="section-title">Pengaturan Layer Terpilih</p>
-      <div id="inspectorContent" style="font-size:12px;color:var(--muted);">
-        Tambahkan Foto, Video, Audio, Teks, atau tempel Kode AI.
+    <div class="stage-center">
+      <div class="phone-frame">
+        <span class="badge">1080 × 1920 • 30 FPS</span>
+        <div class="frame-info">
+          <strong id="frameSummaryTitle">Siap Render MP4</strong>
+          <span id="frameSummarySub">Upload voice over / gambar, lalu paste kode TSX dari Claude.</span>
+        </div>
+        <span class="badge" id="frameDurationBadge">10 Detik (300 Frame)</span>
       </div>
     </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Durasi Video (Detik)</label>
+        <input id="seconds" type="number" value="10" min="1" max="300" step="0.1" oninput="updateDurationBadge()" />
+      </div>
+      <div class="field">
+        <label>Status Koneksi GitHub</label>
+        <input id="connState" type="text" readonly value="Belum diatur" style="color:#38bdf8;" onclick="openConfigModal()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Kartu Upload Media -->
+  <div class="glass-card">
+    <p class="section-title">1. Upload Aset Media (Opsional)</p>
+    <div class="upload-grid">
+      <label class="upload-tile" for="audioFile">
+        <svg class="icon" style="width:20px;height:20px;color:#38bdf8;" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+        <span id="audioLabel">+ Voice Over (.mp3/.wav)</span>
+      </label>
+      <label class="upload-tile" for="imageFiles">
+        <svg class="icon" style="width:20px;height:20px;color:#38bdf8;" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span id="imageLabel">+ Gambar (Bisa Banyak)</span>
+      </label>
+    </div>
+
+    <input id="audioFile" type="file" accept="audio/*" hidden onchange="handleAudioSelect()" />
+    <input id="imageFiles" type="file" accept="image/*" multiple hidden onchange="updateFileHint()" />
+
+    <div class="hint-box" id="fileHint"></div>
+  </div>
+
+  <!-- Kartu Kode TSX Claude -->
+  <div class="glass-card">
+    <div class="section-title">
+      <span>2. Kode TSX dari Claude</span>
+      <button class="btn" style="padding:4px 8px;font-size:10px;" onclick="document.getElementById('code').value=''">Bersihkan</button>
+    </div>
+    <div class="field full">
+      <textarea id="code" placeholder="Paste kode Remotion (ClaudeScene.tsx) dari Claude di sini..."></textarea>
+    </div>
+
+    <div class="status-box" id="status">Status: Menunggu kode...</div>
   </div>
 </div>
 
-<!-- Modal Paste Kode AI -->
-<div class="modal-backdrop" id="codeModal">
+<!-- Modal Pengaturan GitHub -->
+<div class="modal-backdrop" id="configModal">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:13.5px;">Paste Kode AI (Claude / ChatGPT / Gemini)</strong>
-      <button class="btn" onclick="closeCodeModal()" style="padding:5px 8px;">
-        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
+      <strong style="font-size:13.5px;">Pengaturan Mesin Render GitHub</strong>
+      <button class="btn" onclick="closeConfigModal()" style="padding:5px 8px;">✕</button>
     </div>
-    <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.4;">
-      Tempel kode TSX/JSX Remotion dari Claude, OpenAI, maupun Gemini di bawah ini.
-    </p>
-    <textarea class="code-area" id="aiCodeInput" spellcheck="false" placeholder="Tempel kode Composition.tsx di sini..."></textarea>
-    <div class="status-msg" id="codeStatus"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
-      <button class="btn" onclick="clearAICode()">Reset Kanvas</button>
-      <button class="btn btn-accent" onclick="compileAndRunAICode()">Jalankan Kode di Kanvas</button>
+    <div class="field">
+      <label>GitHub Username</label>
+      <input id="owner" placeholder="Contoh: diwamaulana310106-debug" />
     </div>
+    <div class="field">
+      <label>Nama Repository</label>
+      <input id="repo" value="remotion-mobile-studio" />
+    </div>
+    <div class="field">
+      <label>GitHub Personal Access Token</label>
+      <input id="token" type="password" placeholder="ghp_xxxxxxxxxxxx..." />
+    </div>
+    <button class="btn btn-accent" onclick="saveAndCloseConfig()">Simpan Pengaturan</button>
   </div>
 </div>
 
 <script>
-  const FPS = 30;
-  let totalFrames = 900;
-  let currentFrame = 0;
-  let isPlaying = false;
-  let rafId = null;
-  let lastTick = 0;
-  let engineMode = 'layers';
-  let customRenderFn = null;
-  let sharedAudioCtx = null;
-
-  let layers = [];
-  let selectedId = null;
-  let uploadTargetType = 'audio';
-
-  const canvas = document.getElementById('stage');
-  const ctx = canvas.getContext('2d');
-
-  function interpolate(input, inputRange, outputRange, options = {}) {
-    let idx = 0;
-    for (let i = 0; i < inputRange.length - 1; i++) {
-      if (input >= inputRange[i]) idx = i;
-    }
-    const inMin = inputRange[idx];
-    const inMax = inputRange[idx + 1] ?? inMin + 1;
-    const outMin = outputRange[idx];
-    const outMax = outputRange[idx + 1] ?? outMin;
-    let t = (input - inMin) / (inMax - inMin || 1);
-    if (options.extrapolateLeft === 'clamp' && t < 0) t = 0;
-    if (options.extrapolateRight === 'clamp' && t > 1) t = 1;
-    if (options.extrapolate === 'clamp') t = Math.max(0, Math.min(1, t));
-    return outMin + t * (outMax - outMin);
-  }
-
-  function spring({ frame, fps = 30, config = {} }) {
-    const damping = config.damping ?? 10;
-    const stiffness = config.stiffness ?? 100;
-    const t = Math.max(0, frame / fps);
-    const omega = Math.sqrt(stiffness);
-    const zeta = damping / (2 * Math.sqrt(stiffness));
-    if (zeta < 1) {
-      const omegaD = omega * Math.sqrt(1 - zeta * zeta);
-      return 1 - Math.exp(-zeta * omega * t) * (Math.cos(omegaD * t) + (zeta * omega / omegaD) * Math.sin(omegaD * t));
-    }
-    return 1 - Math.exp(-omega * t) * (1 + omega * t);
-  }
-
-  function drawRoundBox(c2d, x, y, w, h, r, fill, stroke) {
-    c2d.beginPath();
-    c2d.roundRect(x, y, w, h, r);
-    if (fill) { c2d.fillStyle = fill; c2d.fill(); }
-    if (stroke) { c2d.strokeStyle = stroke; c2d.lineWidth = 3; c2d.stroke(); }
-  }
-
-  function drawCenteredText(c2d, text, x, y, size, color, weight) {
-    c2d.fillStyle = color;
-    c2d.font = `${weight} ${size}px -apple-system, BlinkMacSystemFont, sans-serif`;
-    c2d.textAlign = 'center';
-    c2d.textBaseline = 'middle';
-    c2d.fillText(text, x, y);
-  }
-
-  function triggerUpload(type) {
-    uploadTargetType = type;
-    const inp = document.getElementById('fileInput');
-    inp.accept = type === 'image' ? 'image/*' : type === 'video' ? 'video/*' : 'audio/*';
-    inp.value = '';
-    inp.click();
-  }
-
-  function handleFileUpload(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const id = uploadTargetType + '-' + Date.now();
-
-    if (uploadTargetType === 'image') {
-      const img = new Image();
-      img.onload = () => {
-        const fitScale = Math.min(900 / img.width, 1400 / img.height, 1.5);
-        layers.push({
-          id, type: 'image', name: file.name, url, el: img,
-          x: 540, y: 960, scale: Number(fitScale.toFixed(2)), rotation: 0, opacity: 1,
-          startFrame: currentFrame, duration: Math.max(60, totalFrames - currentFrame)
-        });
-        selectedId = id;
-        renderLayerList();
-        renderInspector();
-        drawFrame();
-      };
-      img.src = url;
-    } else if (uploadTargetType === 'video') {
-      const vid = document.createElement('video');
-      vid.src = url;
-      vid.playsInline = true;
-      vid.preload = 'auto';
-      vid.onloadedmetadata = () => {
-        const fitScale = Math.min(1080 / vid.videoWidth, 1920 / vid.videoHeight, 1.5);
-        layers.push({
-          id, type: 'video', name: file.name, url, el: vid,
-          x: 540, y: 960, scale: Number(fitScale.toFixed(2)), rotation: 0, opacity: 1,
-          volume: 1, startFrame: currentFrame, duration: Math.min(totalFrames, Math.ceil(vid.duration * FPS))
-        });
-        selectedId = id;
-        renderLayerList();
-        renderInspector();
-        drawFrame();
-      };
-    } else if (uploadTargetType === 'audio') {
-      layers.forEach(l => {
-        if (l.type === 'audio' && l.el) {
-          l.el.pause();
-          l.el.src = '';
-        }
-      });
-      layers = layers.filter(l => l.type !== 'audio');
-
-      const aud = document.createElement('audio');
-      aud.src = url;
-      aud.preload = 'auto';
-      aud.onloadedmetadata = () => {
-        const durFrames = Math.ceil(aud.duration * FPS);
-        if (durFrames > totalFrames) {
-          totalFrames = durFrames;
-          document.getElementById('scrubber').max = totalFrames;
-          document.getElementById('totalSeconds').value = (durFrames / FPS).toFixed(1);
-        }
-        layers.push({
-          id, type: 'audio', name: file.name, url, el: aud,
-          volume: 1, startFrame: 0, duration: durFrames
-        });
-        selectedId = id;
-        renderLayerList();
-        renderInspector();
-        drawFrame();
-      };
-    }
-  }
-
-  function addTextLayer() {
-    const id = 'txt-' + Date.now();
-    layers.push({
-      id, type: 'text', name: 'Teks Overlay', text: 'TEKS BARU',
-      x: 540, y: 960, scale: 1, rotation: 0, opacity: 1,
-      startFrame: currentFrame, duration: Math.max(60, totalFrames - currentFrame),
-      color: '#ffffff', bgPill: true, fontSize: 60, anim: 'pop'
+  ['owner', 'repo', 'token'].forEach(id => {
+    const el = document.getElementById(id);
+    if (localStorage.getItem(id)) el.value = localStorage.getItem(id);
+    el.addEventListener('input', () => {
+      localStorage.setItem(id, el.value.trim());
+      refreshConnStatus();
     });
-    selectedId = id;
-    renderLayerList();
-    renderInspector();
-    drawFrame();
-  }
+  });
 
-  function deleteLayer(id, ev) {
-    ev.stopPropagation();
-    const l = layers.find(x => x.id === id);
-    if (l && l.el && (l.type === 'video' || l.type === 'audio')) {
-      l.el.pause();
-      l.el.src = '';
-    }
-    layers = layers.filter(x => x.id !== id);
-    if (selectedId === id) selectedId = layers[0]?.id || null;
-    renderLayerList();
-    renderInspector();
-    drawFrame();
-  }
-
-  function renderLayerList() {
-    const box = document.getElementById('layerList');
-    if (!layers.length) {
-      box.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:8px;">Belum ada aset/layer.</div>';
-      return;
-    }
-    box.innerHTML = layers.map(l => `
-      <div class="layer-item ${l.id === selectedId ? 'active' : ''}" onclick="selectLayer('${l.id}')">
-        <div class="layer-item-info">
-          <div><strong>${l.name}</strong> <span style="font-size:10px;color:var(--accent);">(${l.type})</span></div>
-          <div class="layer-meta">Frame ${l.startFrame} – ${l.startFrame + l.duration}</div>
-        </div>
-        <button class="btn" style="padding:5px 8px;color:var(--danger);flex-shrink:0;" onclick="deleteLayer('${l.id}', event)">Hapus</button>
-      </div>
-    `).join('');
-  }
-
-  function selectLayer(id) {
-    selectedId = id;
-    renderLayerList();
-    renderInspector();
-  }
-
-  function renderInspector() {
-    const box = document.getElementById('inspectorContent');
-    const l = layers.find(x => x.id === selectedId);
-    if (!l) {
-      box.innerHTML = 'Pilih aset atau layer di atas untuk mengatur.';
-      return;
-    }
-    let html = `<div class="inspector-grid mobile-stack">
-      <div class="field full">
-        <label>Nama Aset</label>
-        <input type="text" value="${l.name}" oninput="updateProp('name', this.value)" />
-      </div>
-      <div class="field">
-        <label>Mulai (Frame)</label>
-        <input type="number" value="${l.startFrame}" min="0" oninput="updateProp('startFrame', Number(this.value))" />
-      </div>
-      <div class="field">
-        <label>Durasi (Frame)</label>
-        <input type="number" value="${l.duration}" min="1" oninput="updateProp('duration', Number(this.value))" />
-      </div>`;
-
-    if (l.type === 'text') {
-      html += `
-        <div class="field full">
-          <label>Isi Teks</label>
-          <input type="text" value="${l.text}" oninput="updateProp('text', this.value)" />
-        </div>
-        <div class="field">
-          <label>Ukuran Font</label>
-          <input type="number" value="${l.fontSize}" min="16" max="180" oninput="updateProp('fontSize', Number(this.value))" />
-        </div>
-        <div class="field">
-          <label>Animasi Masuk</label>
-          <select onchange="updateProp('anim', this.value)">
-            <option value="pop" ${l.anim==='pop'?'selected':''}>Pop Spring</option>
-            <option value="slide" ${l.anim==='slide'?'selected':''}>Slide Up</option>
-            <option value="fade" ${l.anim==='fade'?'selected':''}>Fade In</option>
-            <option value="none" ${l.anim==='none'?'selected':''}>Statis</option>
-          </select>
-        </div>`;
-    }
-
-    if (l.type !== 'audio') {
-      html += `
-        <div class="field">
-          <label>Posisi X (${l.x})</label>
-          <input type="range" min="0" max="1080" value="${l.x}" oninput="updateProp('x', Number(this.value)); this.previousElementSibling.textContent='Posisi X ('+this.value+')'" />
-        </div>
-        <div class="field">
-          <label>Posisi Y (${l.y})</label>
-          <input type="range" min="0" max="1920" value="${l.y}" oninput="updateProp('y', Number(this.value)); this.previousElementSibling.textContent='Posisi Y ('+this.value+')'" />
-        </div>
-        <div class="field">
-          <label>Skala (${l.scale}x)</label>
-          <input type="range" min="0.1" max="3" step="0.05" value="${l.scale}" oninput="updateProp('scale', Number(this.value)); this.previousElementSibling.textContent='Skala ('+this.value+'x)'" />
-        </div>
-        <div class="field">
-          <label>Opasitas (${Math.round(l.opacity * 100)}%)</label>
-          <input type="range" min="0.1" max="1" step="0.05" value="${l.opacity}" oninput="updateProp('opacity', Number(this.value)); this.previousElementSibling.textContent='Opasitas ('+Math.round(this.value*100)+'%)'" />
-        </div>`;
-    }
-
-    if (l.type === 'audio' || l.type === 'video') {
-      html += `
-        <div class="field full">
-          <label>Volume (${Math.round((l.volume ?? 1) * 100)}%)</label>
-          <input type="range" min="0" max="1" step="0.05" value="${l.volume ?? 1}" oninput="updateProp('volume', Number(this.value)); this.previousElementSibling.textContent='Volume ('+Math.round(this.value*100)+'%)'" />
-        </div>`;
-    }
-
-    html += `</div>`;
-    box.innerHTML = html;
-  }
-
-  function updateProp(key, val) {
-    const l = layers.find(x => x.id === selectedId);
-    if (!l) return;
-    l[key] = val;
-    renderLayerList();
-    drawFrame();
-  }
-
-  function updateDuration(sec) {
-    totalFrames = Math.max(30, Math.round(Number(sec) * FPS));
-    document.getElementById('scrubber').max = totalFrames;
-    if (currentFrame > totalFrames) currentFrame = totalFrames;
-    drawFrame();
-  }
-
-  function syncMediaElements(playing, forceSeek = false) {
-    layers.forEach(l => {
-      if (l.type === 'audio' || l.type === 'video') {
-        const el = l.el;
-        el.volume = l.volume ?? 1;
-        const active = currentFrame >= l.startFrame && currentFrame <= l.startFrame + l.duration;
-        if (!active) {
-          if (!el.paused) el.pause();
-          return;
-        }
-        const targetSec = (currentFrame - l.startFrame) / FPS;
-        if (forceSeek || !playing || Math.abs(el.currentTime - targetSec) > 0.5) {
-          el.currentTime = Math.min(targetSec, el.duration || targetSec);
-        }
-        if (playing && el.paused) el.play().catch(() => {});
-        else if (!playing && !el.paused) el.pause();
-      }
-    });
-  }
-
-  function drawFrame() {
-    document.getElementById('scrubber').value = currentFrame;
-    const curSec = (currentFrame / FPS).toFixed(1);
-    const totSec = (totalFrames / FPS).toFixed(1);
-    document.getElementById('timeLabel').textContent = `${curSec}s / ${totSec}s`;
-
-    ctx.clearRect(0, 0, 1080, 1920);
-    ctx.fillStyle = document.getElementById('bgColor').value;
-    ctx.fillRect(0, 0, 1080, 1920);
-
-    if (engineMode === 'ai-code' && typeof customRenderFn === 'function') {
-      try {
-        customRenderFn(ctx, currentFrame, totalFrames, FPS, layers);
-      } catch (err) {
-        drawCenteredText(ctx, 'Error Kode: ' + err.message, 540, 400, 32, '#fca5a5', 'bold');
-      }
-    }
-
-    layers.forEach(l => {
-      if (l.type === 'audio') return;
-      if (currentFrame < l.startFrame || currentFrame > l.startFrame + l.duration) return;
-      const localF = currentFrame - l.startFrame;
-
-      ctx.save();
-      let animScale = 1;
-      let animY = 0;
-      let animAlpha = l.opacity;
-
-      if (l.type === 'text') {
-        if (l.anim === 'pop') animScale = spring({ frame: localF, fps: FPS, config: { damping: 11, stiffness: 140 } });
-        else if (l.anim === 'slide') {
-          animY = interpolate(localF, [0, 14], [60, 0], { extrapolateRight: 'clamp' });
-          animAlpha *= interpolate(localF, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
-        } else if (l.anim === 'fade') {
-          animAlpha *= interpolate(localF, [0, 15], [0, 1], { extrapolateRight: 'clamp' });
-        }
-      }
-
-      ctx.globalAlpha = Math.max(0, Math.min(1, animAlpha));
-      ctx.translate(l.x, l.y + animY);
-      ctx.rotate((l.rotation * Math.PI) / 180);
-      ctx.scale(l.scale * animScale, l.scale * animScale);
-
-      if (l.type === 'image' && l.el.complete) {
-        ctx.drawImage(l.el, -l.el.width / 2, -l.el.height / 2);
-      } else if (l.type === 'video' && l.el.readyState >= 2) {
-        ctx.drawImage(l.el, -l.el.videoWidth / 2, -l.el.videoHeight / 2);
-      } else if (l.type === 'text') {
-        ctx.font = `800 ${l.fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        if (l.bgPill) {
-          const m = ctx.measureText(l.text);
-          drawRoundBox(ctx, -(m.width + 80) / 2, -(l.fontSize + 50) / 2, m.width + 80, l.fontSize + 50, 26, 'rgba(15,23,42,0.85)', 'rgba(224,242,254,0.35)');
-        }
-        ctx.fillStyle = l.color;
-        ctx.fillText(l.text, 0, 2);
-      }
-      ctx.restore();
-    });
-  }
-
-  function togglePlay() {
-    isPlaying = !isPlaying;
-    document.getElementById('playIcon').innerHTML = isPlaying
-      ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
-      : '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-
-    if (isPlaying) {
-      if (currentFrame >= totalFrames) currentFrame = 0;
-      lastTick = performance.now();
-      syncMediaElements(true, true);
-      loop();
+  function refreshConnStatus() {
+    const o = document.getElementById('owner').value.trim();
+    const r = document.getElementById('repo').value.trim();
+    const t = document.getElementById('token').value.trim();
+    const st = document.getElementById('connState');
+    if (o && r && t) {
+      st.value = `${o}/${r}`;
+      st.style.color = '#4ade80';
     } else {
-      cancelAnimationFrame(rafId);
-      syncMediaElements(false, false);
+      st.value = 'Ketuk untuk isi Token';
+      st.style.color = '#fca5a5';
     }
   }
+  refreshConnStatus();
 
-  function seekFrame(val) {
-    currentFrame = Number(val);
-    syncMediaElements(isPlaying, true);
-    drawFrame();
+  function openConfigModal() { document.getElementById('configModal').classList.add('open'); }
+  function closeConfigModal() { document.getElementById('configModal').classList.remove('open'); }
+  function saveAndCloseConfig() { refreshConnStatus(); closeConfigModal(); }
+
+  function updateDurationBadge() {
+    const sec = Number(document.getElementById('seconds').value) || 10;
+    document.getElementById('frameDurationBadge').textContent = `${sec} Detik (${Math.round(sec * 30)} Frame)`;
   }
 
-  function loop(now = performance.now()) {
-    if (!isPlaying) return;
-    if (now - lastTick >= 1000 / FPS) {
-      lastTick = now;
-      currentFrame++;
-      if (currentFrame > totalFrames) {
-        currentFrame = 0;
-        syncMediaElements(true, true);
-      } else {
-        syncMediaElements(true, false);
-      }
-      drawFrame();
-    }
-    rafId = requestAnimationFrame(loop);
+  const toBase64 = (str) => btoa(unescape(encodeURIComponent(str)));
+
+  function getCleanExt(file, fallback) {
+    const parts = file.name.split('.');
+    return parts.length > 1 ? parts.pop().toLowerCase() : fallback;
   }
 
-  function openCodeModal() {
-    document.getElementById('codeModal').classList.add('open');
-  }
-  function closeCodeModal() {
-    document.getElementById('codeModal').classList.remove('open');
-  }
-
-  function toggleEngineMode() {
-    engineMode = engineMode === 'ai-code' ? 'layers' : 'ai-code';
-    document.getElementById('modeBadge').textContent = engineMode === 'ai-code' ? 'MODE: AI TSX ENGINE' : 'MODE: LAYER STUDIO';
-    document.getElementById('switchModeBtn').textContent = engineMode === 'ai-code' ? 'Mode Layer' : 'Mode Kode AI';
-    drawFrame();
-  }
-
-  function clearAICode() {
-    customRenderFn = null;
-    engineMode = 'layers';
-    document.getElementById('aiCodeInput').value = '';
-    document.getElementById('modeBadge').textContent = 'MODE: LAYER STUDIO';
-    document.getElementById('switchModeBtn').style.display = 'none';
-    document.getElementById('codeStatus').textContent = 'Kanvas kembali ke mode layer bersih.';
-    closeCodeModal();
-    drawFrame();
-  }
-
-  function stripTypeScriptSyntax(src) {
-    let code = src;
-    // Hapus import & export
-    code = code.replace(/^\s*import\s+[\s\S]*?from\s+['"][^'"]+['"];?/gm, '');
-    code = code.replace(/^\s*import\s+['"][^'"]+['"];?/gm, '');
-    code = code.replace(/export\s+default\s+/g, 'const MainComp = ');
-    code = code.replace(/export\s+(const|function|let|var)\s+/g, '$1 ');
-
-    // Hapus interface & type declarations
-    code = code.replace(/^\s*(?:export\s+)?(?:interface|type)\s+\w+[\s\S]*?\n\}/gm, '');
-    code = code.replace(/^\s*(?:export\s+)?type\s+\w+\s*=\s*[^;]+;/gm, '');
-
-    // Hapus anotasi tipe variabel & parameter
-    code = code.replace(/:\s*React\.FC(?:<[^>]+>)?/g, '');
-    code = code.replace(/:\s*React\.CSSProperties/g, '');
-    code = code.replace(/(\w+)\s*\??:\s*(?:number|string|boolean|any|void|unknown|object|ReactNode|JSX\.Element)(?:\[\])?/g, '$1');
-    code = code.replace(/\)\s*:\s*(?:JSX\.Element|React\.ReactNode|void|number|string|boolean|any)\s*=>/g, ') =>');
-    code = code.replace(/\)\s*:\s*(?:JSX\.Element|React\.ReactNode|void)\s*\{/g, ') {');
-    code = code.replace(/\s+as\s+(?:const|number|string|boolean|any|React\.CSSProperties)/g, '');
-    return code;
-  }
-
-  function transformJSX(code) {
-    let out = code.replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
-    // Ubah <Comp.Sub ... /> atau <Comp ... />
-    out = out.replace(/<([A-Za-z0-9_.]+)([^>]*?)\/>/g, (_, tag, attrs) => {
-      const target = /^[A-Z]/.test(tag) ? tag : `'${tag}'`;
-      return `h(${target}, ${parseAttrs(attrs)})`;
-    });
-    // Ubah tag pembuka <Comp.Sub ...> atau <div ...>
-    out = out.replace(/<([A-Za-z0-9_.]+)([^>]*)>/g, (_, tag, attrs) => {
-      const target = /^[A-Z]/.test(tag) ? tag : `'${tag}'`;
-      return `h(${target}, ${parseAttrs(attrs)}, `;
-    });
-    // Ubah tag penutup </Comp.Sub> atau </div>
-    out = out.replace(/<\/([A-Za-z0-9_.]+)>/g, ')');
-    // Bersihkan kurung kurawal ekspresi JSX sederhana di dalam children: , {expr}) -> , expr)
-    out = out.replace(/,\s*\{([^{}]+)\}\s*\)/g, ', $1)');
-    out = out.replace(/,\s*\{([^{}]+)\}\s*,/g, ', $1,');
-    return out;
-  }
-
-  function parseAttrs(attrStr) {
-    const s = attrStr.trim();
-    if (!s) return 'null';
-    const props = [];
-    let i = 0;
-    while (i < s.length) {
-      while (i < s.length && /\s/.test(s[i])) i++;
-      if (i >= s.length) break;
-      const nameStart = i;
-      while (i < s.length && /[A-Za-z0-9_-]/.test(s[i])) i++;
-      const name = s.slice(nameStart, i);
-      if (!name) { i++; continue; }
-      while (i < s.length && /\s/.test(s[i])) i++;
-      if (s[i] !== '=') {
-        props.push(`"${name}": true`);
-        continue;
-      }
-      i++; // lewati '='
-      while (i < s.length && /\s/.test(s[i])) i++;
-      if (s[i] === '{') {
-        let depth = 0;
-        const valStart = i + 1;
-        while (i < s.length) {
-          if (s[i] === '{') depth++;
-          else if (s[i] === '}') {
-            depth--;
-            if (depth === 0) { i++; break; }
-          }
-          i++;
+  function handleAudioSelect() {
+    const audio = document.getElementById('audioFile').files[0];
+    if (audio) {
+      document.getElementById('audioLabel').textContent = audio.name;
+      const tmpAud = new Audio(URL.createObjectURL(audio));
+      tmpAud.onloadedmetadata = () => {
+        if (tmpAud.duration && isFinite(tmpAud.duration)) {
+          document.getElementById('seconds').value = Math.ceil(tmpAud.duration);
+          updateDurationBadge();
         }
-        const val = s.slice(valStart, i - 1);
-        props.push(`"${name}": (${val})`);
-      } else if (s[i] === '"' || s[i] === "'") {
-        const quote = s[i++];
-        const valStart = i;
-        while (i < s.length && s[i] !== quote) i++;
-        const val = s.slice(valStart, i++);
-        props.push(`"${name}": ${JSON.stringify(val)}`);
-      }
-    }
-    return props.length ? `{ ${props.join(', ')} }` : 'null';
-  }
-
-  function compileAndRunAICode() {
-    const raw = document.getElementById('aiCodeInput').value.trim();
-    const status = document.getElementById('codeStatus');
-    if (!raw) {
-      status.textContent = 'Tempel kode terlebih dahulu.';
-      return;
-    }
-
-    try {
-      const noTS = stripTypeScriptSyntax(raw);
-      const jsCode = transformJSX(noTS);
-
-      // Cari nama komponen utama (prioritas MainComp, MyComposition, atau komponen huruf besar terakhir)
-      const allComps = [...noTS.matchAll(/(?:const|function)\s+([A-Z]\w*)/g)].map(m => m[1]);
-      const compName = allComps.includes('MainComp')
-        ? 'MainComp'
-        : allComps.includes('MyComposition')
-          ? 'MyComposition'
-          : (allComps[allComps.length - 1] || 'MyComposition');
-
-      // Cek apakah kode memiliki TOTAL / FPS untuk durasi otomatis
-      const totalMatch = noTS.match(/const\s+TOTAL\s*=\s*(\d+)/);
-      if (totalMatch) {
-        totalFrames = Number(totalMatch[1]);
-        document.getElementById('scrubber').max = totalFrames;
-        document.getElementById('totalSeconds').value = (totalFrames / FPS).toFixed(1);
-      }
-
-      const h = (type, props, ...children) => ({
-        type,
-        props: props || {},
-        children: children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false)
-      });
-
-      const factory = new Function(
-        'React', 'h', 'useCurrentFrame', 'useVideoConfig', 'interpolate', 'spring',
-        'AbsoluteFill', 'Sequence', 'Img', 'Video', 'Audio', 'staticFile',
-        `${jsCode}; return typeof ${compName} !== 'undefined' ? ${compName} : null;`
-      );
-
-      customRenderFn = (c2d, frame, durationInFrames, fps, uploadedLayers) => {
-        const ReactMock = {
-          createElement: h,
-          createContext: (def) => {
-            const Ctx = { _val: def };
-            Ctx.Provider = (p) => {
-              Ctx._val = p?.value ?? def;
-              return h('div', null, ...(Array.isArray(p?.children) ? p.children : [p?.children]));
-            };
-            return Ctx;
-          },
-          useContext: (Ctx) => Ctx?._val,
-          useMemo: (fn) => fn(),
-          Fragment: (p) => h('div', null, ...(Array.isArray(p?.children) ? p.children : [p?.children]))
-        };
-        const useCurrentFrame = () => frame;
-        const useVideoConfig = () => ({ width: 1080, height: 1920, fps, durationInFrames });
-        const staticFile = (n) => n;
-        const AbsoluteFill = (p, ...ch) => h('div', {
-          ...p,
-          style: { position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, ...(p?.style || {}) }
-        }, ...(p?.children ? [p.children] : ch));
-        const Sequence = (p, ...ch) => {
-          const from = p?.from || 0;
-          const dur = p?.durationInFrames || durationInFrames;
-          if (frame < from || frame >= from + dur) return null;
-          return h('div', p, ...(p?.children ? [p.children] : ch));
-        };
-        const Img = (p) => h('img', p);
-        const Video = (p) => h('video', p);
-        const Audio = () => null;
-
-        const Comp = factory(
-          ReactMock, h, useCurrentFrame, useVideoConfig, interpolate, spring,
-          AbsoluteFill, Sequence, Img, Video, Audio, staticFile
-        );
-        if (!Comp) throw new Error('Komponen utama tidak ditemukan.');
-        const tree = typeof Comp === 'function' ? Comp({}) : Comp;
-        renderVNode(c2d, tree, { x: 0, y: 0, w: 1080, h: 1920 }, uploadedLayers);
       };
+    }
+    updateFileHint();
+  }
 
-      engineMode = 'ai-code';
-      document.getElementById('modeBadge').textContent = 'MODE: AI TSX ENGINE';
-      document.getElementById('switchModeBtn').style.display = 'inline-flex';
-      document.getElementById('switchModeBtn').textContent = 'Mode Layer';
-      status.textContent = 'Kode berhasil dijalankan!';
-      closeCodeModal();
-      drawFrame();
-    } catch (err) {
-      status.textContent = 'Info parser: ' + err.message;
+  function updateFileHint() {
+    const audio = document.getElementById('audioFile').files[0];
+    const images = document.getElementById('imageFiles').files;
+    const hint = document.getElementById('fileHint');
+    let list = [];
+
+    if (audio) {
+      list.push(`• Audio: <b>voice.${getCleanExt(audio, 'mp3')}</b>`);
+    }
+    if (images.length > 0) {
+      document.getElementById('imageLabel').textContent = `${images.length} Gambar Dipilih`;
+      for (let i = 0; i < images.length; i++) {
+        list.push(`• Gambar ${i + 1}: <b>gambar${i + 1}.${getCleanExt(images[i], 'jpg')}</b>`);
+      }
+    }
+
+    if (list.length > 0) {
+      hint.style.display = 'block';
+      hint.innerHTML = `📌 <b>Nama file di folder public/ untuk Claude:</b><br>${list.join('<br>')}`;
+      document.getElementById('frameSummaryTitle').textContent = `${list.length} Aset Siap Dikirim`;
+    } else {
+      hint.style.display = 'none';
     }
   }
 
-  function renderVNode(c2d, node, box, uploadedLayers) {
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) {
-      node.forEach(n => renderVNode(c2d, n, box, uploadedLayers));
-      return;
-    }
-    if (typeof node.type === 'function') {
-      const mergedChildren = node.children?.length === 1 ? node.children[0] : node.children;
-      renderVNode(c2d, node.type({ ...(node.props || {}), children: mergedChildren }), box, uploadedLayers);
-      return;
-    }
+  function setProgress(pct, label) {
+    const wrap = document.getElementById('progressWrap');
+    wrap.style.display = 'flex';
+    document.getElementById('progressPct').textContent = `${pct}%`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+    document.getElementById('progressLabel').textContent = label;
+    document.getElementById('renderBtnText').textContent = `${pct}%`;
+  }
 
-    const st = node.props?.style || {};
-    c2d.save();
-    if (st.opacity !== undefined) c2d.globalAlpha *= Number(st.opacity);
+  async function uploadFileToGitHub(owner, repo, token, path, base64Content) {
+    const fileUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
 
-    const w = typeof st.width === 'number' ? st.width : box.w;
-    const h = typeof st.height === 'number' ? st.height : box.h;
-    const x = typeof st.left === 'number' ? st.left : box.x + (box.w - w) / 2;
-    const y = typeof st.top === 'number' ? st.top : box.y + (box.h - h) / 2;
+    const getRes = await fetch(fileUrl, { headers });
+    const fileData = getRes.ok ? await getRes.json() : {};
 
-    if (st.transform) {
-      c2d.translate(x + w / 2, y + h / 2);
-      const sc = st.transform.match(/scale\(([^)]+)\)/);
-      if (sc) c2d.scale(parseFloat(sc[1]), parseFloat(sc[1]));
-      c2d.translate(-(x + w / 2), -(y + h / 2));
-    }
+    const putRes = await fetch(fileUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `Update ${path} via Mobile Studio`,
+        content: base64Content,
+        sha: fileData.sha
+      })
+    });
+    if (!putRes.ok) throw new Error(`Gagal mengirim ${path}. Cek Token/Koneksi.`);
+  }
 
-    if (st.backgroundColor) {
-      drawRoundBox(c2d, x, y, w, h, typeof st.borderRadius === 'number' ? st.borderRadius : 0, st.backgroundColor, null);
-    }
-
-    if (node.type === 'img' && node.props?.src) {
-      const asset = uploadedLayers.find(l => l.type === 'image' && node.props.src.includes(l.name));
-      if (asset && asset.el.complete) c2d.drawImage(asset.el, x, y, w, h);
-    }
-
-    const texts = (node.children || []).filter(c => typeof c === 'string' || typeof c === 'number');
-    if (texts.length) {
-      drawCenteredText(c2d, texts.join(''), x + w / 2, y + h / 2, st.fontSize || 46, st.color || '#ffffff', st.fontWeight || 'bold');
-    }
-
-    (node.children || []).filter(c => typeof c === 'object').forEach(ch => renderVNode(c2d, ch, { x, y, w, h }, uploadedLayers));
-    c2d.restore();
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   }
 
   async function startRender() {
+    const owner = document.getElementById('owner').value.trim();
+    const repo = document.getElementById('repo').value.trim();
+    const token = document.getElementById('token').value.trim();
+    const seconds = Number(document.getElementById('seconds').value) || 10;
+    const code = document.getElementById('code').value.trim();
+    const audio = document.getElementById('audioFile').files[0];
+    const images = document.getElementById('imageFiles').files;
+    const status = document.getElementById('status');
     const btn = document.getElementById('renderBtn');
-    const btnTxt = document.getElementById('renderBtnText');
-    const pBar = document.getElementById('renderProgressBar');
-    const pFill = document.getElementById('renderProgressFill');
 
-    if (isPlaying) togglePlay();
+    if (!owner || !repo || !token) {
+      openConfigModal();
+      status.innerText = '⚠️ Isi GitHub Username, Repo, dan Token terlebih dahulu.';
+      return;
+    }
+    if (!code) {
+      status.innerText = '⚠️ Tempel kode TSX dari Claude terlebih dahulu.';
+      return;
+    }
+
     btn.disabled = true;
-    pBar.style.display = 'block';
-    pFill.style.width = '0%';
-    btnTxt.textContent = 'Merender (0%)';
 
-    const stream = canvas.captureStream(FPS);
     try {
-      const mediaLayers = layers.filter(l => (l.type === 'audio' || l.type === 'video') && l.el);
-      if (mediaLayers.length > 0) {
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let step = 0;
+      const totalSteps = (audio ? 1 : 0) + images.length + 2;
+
+      if (audio) {
+        const audioName = `voice.${getCleanExt(audio, 'mp3')}`;
+        setProgress(Math.round((++step / totalSteps) * 45), `Mengunggah ${audioName}...`);
+        const audioB64 = await readFileAsBase64(audio);
+        await uploadFileToGitHub(owner, repo, token, `public/${audioName}`, audioB64);
+      }
+
+      for (let i = 0; i < images.length; i++) {
+        const imgName = `gambar${i + 1}.${getCleanExt(images[i], 'jpg')}`;
+        setProgress(Math.round((++step / totalSteps) * 45), `Mengunggah ${imgName}...`);
+        const imgB64 = await readFileAsBase64(images[i]);
+        await uploadFileToGitHub(owner, repo, token, `public/${imgName}`, imgB64);
+      }
+
+      setProgress(48, 'Mengirim kode TSX ke GitHub...');
+      await uploadFileToGitHub(owner, repo, token, 'src/ClaudeScene.tsx', toBase64(code));
+
+      setProgress(55, 'Menyalakan mesin render MP4...');
+      const dispatchUrl = `https://api.github.com/repos/${owner}/${repo}/actions/workflows/render.yml/dispatches`;
+      const runRes = await fetch(dispatchUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          ref: 'main',
+          inputs: { duration_frames: String(Math.round(seconds * 30)) }
+        })
+      });
+      if (!runRes.ok) throw new Error('Gagal menjalankan mesin render.');
+
+      // Simulasi progress bar cloud rendering sampai selesai
+      let fakePct = 60;
+      const simTimer = setInterval(() => {
+        if (fakePct < 95) {
+          fakePct += 1;
+          setProgress(fakePct, 'Merender video MP4 di server GitHub...');
         }
-        if (sharedAudioCtx.state === 'suspended') {
-          await sharedAudioCtx.resume();
-        }
-        const dest = sharedAudioCtx.createMediaStreamDestination();
-        mediaLayers.forEach(l => {
-          try {
-            if (!l._srcNode) {
-              l._srcNode = sharedAudioCtx.createMediaElementSource(l.el);
+      }, 1500);
+
+      // Polling status workflow GitHub Actions secara otomatis
+      setTimeout(async function pollStatus() {
+        try {
+          const runsRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs?per_page=1`, {
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+          });
+          if (runsRes.ok) {
+            const runsData = await runsRes.json();
+            const latest = runsData.workflow_runs?.[0];
+            if (latest && latest.status === 'completed') {
+              clearInterval(simTimer);
+              if (latest.conclusion === 'success') {
+                setProgress(100, 'Render MP4 Selesai!');
+                status.innerHTML = `✅ <b>Video MP4 Selesai Dirender!</b><br><br>
+                Buka <a href="${latest.html_url}" target="_blank">Halaman Hasil Render ini</a>, gulir ke paling bawah bagian <b>Artifacts</b>, lalu ketuk <b>hasil-render-mp4</b> untuk mengunduh.`;
+              } else {
+                setProgress(100, 'Render Gagal');
+                status.innerHTML = `❌ Render gagal di server. Cek log di <a href="${latest.html_url}" target="_blank">GitHub Actions</a>.`;
+              }
+              btn.disabled = false;
+              document.getElementById('renderBtnText').textContent = 'Render MP4';
+              return;
             }
-            l._srcNode.disconnect();
-            l._srcNode.connect(dest);
-            l._srcNode.connect(sharedAudioCtx.destination);
-          } catch (_) {}
-        });
-        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-      }
-    } catch (_) {}
+          }
+        } catch (_) {}
+        setTimeout(pollStatus, 5000);
+      }, 8000);
 
-    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
-    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
-    const chunks = [];
-
-    recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-    recorder.onstop = () => {
-      const blob = new Blob(chunks, { type: mime });
-      const url = URL.createObjectURL(blob);
-      const resCard = document.getElementById('resultCard');
-      const resVid = document.getElementById('resultVideo');
-      const dlLink = document.getElementById('downloadLink');
-      resVid.src = url;
-      dlLink.href = url;
-      resCard.style.display = 'flex';
-      dlLink.click();
+      status.innerHTML = `⏳ <b>Mesin render sedang bekerja di server GitHub...</b><br>Persentase akan berjalan otomatis hingga 100%, atau pantau langsung di <a href="https://github.com/${owner}/${repo}/actions" target="_blank">GitHub Actions</a>.`;
+    } catch (err) {
+      status.innerText = `❌ Error: ${err.message}`;
       btn.disabled = false;
-      btnTxt.textContent = 'Render';
-      pBar.style.display = 'none';
-      syncMediaElements(false, false);
-    };
-
-    currentFrame = 0;
-    syncMediaElements(true, true);
-    drawFrame();
-    recorder.start();
-
-    const interval = setInterval(() => {
-      currentFrame++;
-      const pct = Math.min(100, Math.round((currentFrame / totalFrames) * 100));
-      pFill.style.width = pct + '%';
-      btnTxt.textContent = `Merender (${pct}%)`;
-
-      if (currentFrame > totalFrames) {
-        clearInterval(interval);
-        recorder.stop();
-        return;
-      }
-      syncMediaElements(true, false);
-      drawFrame();
-    }, 1000 / FPS);
+      document.getElementById('renderBtnText').textContent = 'Render MP4';
+    }
   }
-
-  renderLayerList();
-  renderInspector();
-  drawFrame();
 </script>
 </body>
 </html>
